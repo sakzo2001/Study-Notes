@@ -37,7 +37,7 @@ In a RESTful architecture, communication is driven by standard HTTP methods. The
 
 ### 🔗 Related Notes
 - [[JSON]] - The standard data format for API responses
-- [[HTTP Status Codes]] - How the backend tells the frontend if a request succeeded
+- [[HTTP Status]] - How the backend tells the frontend if a request succeeded
 - [[React]] - Common frontend library used as the REST client
 - [[Node.js]] - Common backend runtime used to build the REST server
 - [[CRUD Operations]] - The fundamental concepts behind the HTTP methods
