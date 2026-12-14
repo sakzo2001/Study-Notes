@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 # 🏛️ Ultimate Object-Oriented Programming (OOP) Master Guide
 
-> [!abstract] TL;DR
+> [!abstract] 
 > OOP is a programming paradigm organizing software design around **data (objects)** rather than functions and logic. It is built on **4 Pillars**: Abstraction, Encapsulation, Inheritance, and Polymorphism.
 > - Reusable 
 > - Maintain 
