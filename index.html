@@ -64,14 +64,48 @@ dialog menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:20px 
 #left{left:44px}#right{right:0}body.noleft #left{transform:translateX(calc(-100% - 44px));visibility:hidden}body.noright #right{transform:translateX(100%);visibility:hidden}
 #shade{display:block}body:not(.noleft) #shade,body:not(.noright) #shade{opacity:1;pointer-events:auto}.doc{padding:16px 16px 120px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- v2: layout, reading comfort, diagrams, resizable panels ---- */
+:root{--lw:280px;--rw:280px;--fs:17px;--k1:#c4a7ff;--k2:#7ee0a5;--k3:#ffb86b;--k4:#7ab8ff;--k5:#8b8b8b}
+:root[data-theme=light]{--k1:#7b3fe4;--k2:#1b8a4b;--k3:#b4580a;--k4:#1d6fd1;--k5:#8a8a8a}
+html{-webkit-text-size-adjust:100%}#app{top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+#left{width:var(--lw)}#right{width:var(--rw)}
+@media(min-width:901px){#left>*{min-width:var(--lw)}#right>*{min-width:var(--rw)}}
+.rz{width:6px;margin:0 -3px;flex:none;cursor:col-resize;position:relative;z-index:6;touch-action:none;outline:0}
+.rz::after{content:"";position:absolute;inset:0 2px;background:var(--ac);opacity:0;transition:opacity .15s}.rz:hover::after,.rz.on::after,.rz:focus-visible::after{opacity:.7}
+body.drag{user-select:none;cursor:col-resize}body.drag *{transition:none!important}body.drag #pane{pointer-events:none}
+body.noleft #rz-l,body.noright #rz-r{display:none}@media(max-width:900px){.rz{display:none}}
+#pane{scroll-behavior:smooth}.doc{max-width:740px}
+#body{font-size:var(--fs);line-height:1.75}#body p{margin:0 0 1.1em}#body li{margin:.3em 0}
+#body h1,#body h2,#body h3,#body h4{letter-spacing:-.015em;margin:1.7em 0 .6em}
+#body h2{padding-bottom:.3em;border-bottom:1px solid var(--bd)}#body li>ul,#body li>ol{margin:.2em 0}
+#body blockquote{background:var(--tg);border-radius:0 8px 8px 0;padding:.6em 1em;border-left:3px solid var(--ac)}#body blockquote p:last-child{margin:0}
+#body pre{font-size:.85em;line-height:1.6;border:1px solid var(--bd);padding:32px 16px 14px;tab-size:2}
+.lang{position:absolute;top:8px;left:14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fa);user-select:none}
+.hljs-keyword,.hljs-literal,.hljs-built_in,.hljs-selector-tag{color:var(--k1)}.hljs-string,.hljs-regexp,.hljs-addition{color:var(--k2)}.hljs-number,.hljs-attr,.hljs-attribute,.hljs-variable,.hljs-params,.hljs-symbol{color:var(--k3)}.hljs-title,.hljs-function,.hljs-tag,.hljs-name,.hljs-selector-class,.hljs-section,.hljs-type{color:var(--k4)}.hljs-comment,.hljs-quote,.hljs-meta{color:var(--k5);font-style:italic}.hljs-deletion{color:#e5586b}
+.tw{overflow:auto;border:1px solid var(--bd);border-radius:8px;margin:1.2em 0}
+#body table{display:table;width:100%;min-width:460px;border-collapse:collapse;margin:0;font-size:.92em}#body th{background:var(--cd);text-align:left}
+#body td,#body th{border:0;border-bottom:1px solid var(--bd);padding:8px 14px}#body tr:last-child td{border-bottom:0}
+.mm{position:relative;margin:1.3em 0;padding:18px 12px;background:var(--cd);border:1px solid var(--bd);border-radius:12px;overflow:auto;text-align:center;cursor:zoom-in;transition:border-color .15s}
+.mm:hover{border-color:var(--ac)}.mm svg{max-width:100%;height:auto}.mm.ld{min-height:90px;display:grid;place-items:center;color:var(--mu);font-size:13px;cursor:default}
+.mm:not(.ld)::after{content:"Tap to zoom";position:absolute;right:10px;bottom:6px;font-size:11px;color:var(--fa);opacity:0;transition:opacity .15s;pointer-events:none}.mm:hover::after{opacity:1}@media(hover:none){.mm:not(.ld)::after{opacity:.8}}
+.mm pre{text-align:left;margin:8px 0 0}.mm .err{display:block;font-size:13px}
+#zv{position:fixed;inset:0;z-index:60;background:var(--b1);display:flex;animation:fi .2s var(--ez)}
+#zs{flex:1;overflow:hidden;touch-action:none;cursor:grab;position:relative}#zs:active{cursor:grabbing}
+#zb{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;z-index:2}
+#zb button{width:40px;height:40px;border:1px solid var(--bd);background:var(--b2);border-radius:10px;cursor:pointer;font-size:16px;transition:background-color .15s}#zb button:hover{background:var(--hv)}
+#body a.miss{text-decoration:underline dashed;text-underline-offset:3px;cursor:help}
+#rib #r-a{font-size:13px;font-weight:700}
+@media(max-width:900px){#left,#right{top:env(safe-area-inset-top,0px)}#body pre{font-size:.8em}.tab{max-width:160px}}
+@media(pointer:coarse){.ib,#rib button{width:40px;height:40px}#rib{width:48px}#left{left:48px}#ftree a,#ftree summary{padding:9px 10px}.res,.bl{padding:10px}}
 </style></head><body class="boot">
 <div id="app">
-<nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button><button id="cfg" data-ic="sliders" title="Settings" aria-label="Settings"></button></nav>
+<nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-a" title="Text size" aria-label="Text size">Aa</button><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button><button id="cfg" data-ic="sliders" title="Settings" aria-label="Settings"></button></nav>
 <aside id="left"><div class="ph"><button class="ib on" id="lt-f" data-ic="files" aria-label="Files"></button><button class="ib" id="lt-s" data-ic="search" aria-label="Search"></button><span class="vn" id="vn"></span></div>
-<div id="ftree" class="pb"></div><div id="fsearch" class="pb" hidden><input id="sq" placeholder="Search notes…" autocomplete="off"><div id="sr"></div></div></aside>
+<div id="ftree" class="pb"></div><div id="fsearch" class="pb" hidden><input id="sq" placeholder="Search notes…" autocomplete="off"><div id="sr"></div></div></aside><div class="rz" id="rz-l" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize · double-click to reset"></div>
 <section id="center"><div id="tabs"></div><div id="prog"></div><div id="hdr"><button class="ib" id="tl" data-ic="pl" aria-label="Toggle files"></button><button class="ib" id="bk" data-ic="back" aria-label="Back"></button><button class="ib" id="fw" data-ic="fwd" aria-label="Forward"></button><span id="crumb"></span><button class="ib" id="tr" data-ic="pr" aria-label="Toggle backlinks"></button></div><div id="pane"></div></section>
-<aside id="right"><div class="ph"><button class="tb on" id="rt-b">Backlinks</button><button class="tb" id="rt-o">Outline</button></div><div id="rbody" class="pb"></div></aside>
-</div><div id="shade"></div><div id="st"><span id="idx"></span><span id="stat"></span></div>
+<div class="rz" id="rz-r" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize · double-click to reset"></div><aside id="right"><div class="ph"><button class="tb on" id="rt-b">Backlinks</button><button class="tb" id="rt-o">Outline</button></div><div id="rbody" class="pb"></div></aside>
+</div><div id="shade"></div><div id="zv" hidden><div id="zs"></div><div id="zb"><button data-z="+" aria-label="Zoom in">+</button><button data-z="-" aria-label="Zoom out">−</button><button data-z="0" aria-label="Fit">⤢</button><button data-z="x" aria-label="Close">✕</button></div></div><div id="st"><span id="idx"></span><span id="stat"></span></div>
 <dialog id="dlg"><form id="f"><h3 style="margin:0">Connect your notes</h3>
 <label>Repository (owner/name)</label><input id="f-repo" placeholder="octocat/my-notes"><label>Branch</label><input id="f-branch" placeholder="main">
 <label>Vault name (optional)</label><input id="f-name" placeholder="Study Notes"><label>Folder inside repo (optional)</label><input id="f-folder">
@@ -104,9 +138,10 @@ const FM=/^---\n([\s\S]*?)\n---\n?/;
 function props(t){const m=t.match(FM);if(!m)return"";const o=[];let last=null;
   m[1].split("\n").forEach(l=>{const a=l.match(/^([\w-]+):\s*(.*)$/),b=l.match(/^\s*-\s+(.*)$/);if(a){last=[a[1],a[2]];o.push(last)}else if(b&&last)last[1]+=(last[1]?", ":"")+b[1]});
   return o.length?`<div class="props">${o.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>`:""}
-function render(t){t=t.replace(FM,"");
+function render(t){t=t.replace(FM,"");const wl=t=>{
   t=t.replace(/!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g,(_,f)=>/\.(png|jpe?g|gif|svg|webp)$/i.test(f)?`<img data-embed="${esc(f)}" alt="${esc(f)}">`:`[[${f}]]`);
-  t=t.replace(/\[\[([^\]]+)\]\]/g,(_,i)=>{const [tg,al]=i.split("|"),r=resolve(tg),lb=esc((al||tg).trim());return r?`<a href="#/n/${encp(r)}">${lb}</a>`:`<a class="miss">${lb}</a>`});
+  t=t.replace(/\[\[([^\]]+)\]\]/g,(_,i)=>{const [tg,al]=i.split("|"),r=resolve(tg),lb=esc((al||tg).trim());return r?`<a href="#/n/${encp(r)}">${lb}</a>`:`<a class="miss" title="Note not created yet">${lb}</a>`});return t};
+  t=t.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g).map((x,i)=>i%2?x:wl(x)).join("");
   return DOMPurify.sanitize(marked.parse(t),{ADD_ATTR:["data-embed"]})}
 const go=k=>{const h="#/"+(k==="graph"?"graph":"n/"+encp(k));location.hash===h?route():location.hash=h};
 const home=()=>md.find(p=>/^(index|readme|home)\.md$/i.test(base(p)))||md[0];
@@ -134,7 +169,11 @@ async function note(p){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"
     const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
     ns.forEach(n=>{if(n.parentElement.closest("code,pre,a"))return;const s=n.nodeValue;if(!/(^|\s)#[A-Za-z]/.test(s))return;const sp=document.createElement("span");
       sp.innerHTML=esc(s).replace(/(^|\s)#([A-Za-z][\w\/-]*)/g,'$1<span class="tag">#$2</span>');n.replaceWith(sp)});
-    b.querySelectorAll("pre").forEach(pr=>{const c=document.createElement("button");c.className="cp";c.textContent="Copy";
+    b.querySelectorAll("pre>code.language-mermaid").forEach(c=>{const d=document.createElement("div");d.className="mm ld";d.dataset.src=c.textContent;d.textContent="Rendering diagram…";c.parentElement.replaceWith(d)});
+    b.querySelectorAll("table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.append(t)});
+    b.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener noreferrer"}else if(/\.md(#.*)?$/i.test(h)){const r=resolve(decodeURIComponent(h.split("#")[0]));if(r)a.href="#/n/"+encp(r)}});
+    mermaids(b);hl(b);
+    b.querySelectorAll("pre").forEach(pr=>{const lg=((pr.querySelector("code")?.className||"").match(/language-(\S+)/)||[])[1];if(lg){const sp=document.createElement("span");sp.className="lang";sp.textContent=lg;pr.append(sp)}const c=document.createElement("button");c.className="cp";c.textContent="Copy";
       c.onclick=async()=>{try{await navigator.clipboard.writeText((pr.querySelector("code")||pr).innerText.trim());c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1200)}catch{}};pr.append(c)});
     OL=[...b.querySelectorAll("h1,h2,h3,h4")].map((h,i)=>(h.id="h"+i,{id:h.id,t:h.textContent,l:+h.tagName[1]}));
     b.querySelectorAll("img").forEach(async img=>{const s=img.dataset.embed||decodeURIComponent(img.getAttribute("src")||"");if(!s||/^(https?:|data:)/.test(s))return;
@@ -167,7 +206,7 @@ function drawGraph(){const c=$("#gc");if(!c)return;const pn=$("#pane"),W=pn.clie
   const near=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=16;N.forEach((n,i)=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;b=i}});return b};
   c.onpointermove=e=>{const b=near(e);if(b!==hv){hv=b;c.style.cursor=b<0?"default":"pointer";draw()}};
   c.onclick=e=>{const b=near(e);if(b>=0){const k=N[b].p;if(!tabs.includes(k))tabs.push(k);ai=tabs.indexOf(k);go(k)}}}
-addEventListener("resize",()=>{if(tabs[ai]==="graph")drawGraph()});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tabs[ai]==="graph")drawGraph()},150)}).observe($("#pane"));
 function tree(paths){const r={};for(const p of paths){let n=r;const s=p.split("/");s.forEach((x,i)=>{if(i===s.length-1)n[x]=p;else n=n[x]??={}})}return r}
 function draw(node,el){Object.keys(node).sort((a,b)=>(typeof node[a]==="string")-(typeof node[b]==="string")||a.localeCompare(b)).forEach(k=>{const v=node[k];
   if(typeof v==="string"){const a=document.createElement("a");a.href="#/n/"+encp(v);a.textContent=k.replace(/\.md$/i,"");a.dataset.path=v;el.append(a)}
@@ -186,7 +225,7 @@ $("#tl").onclick=()=>document.body.classList.toggle("noleft");$("#tr").onclick=(
 $("#shade").onclick=()=>document.body.classList.add("noleft","noright");
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&/^[ko]$/i.test(e.key)){e.preventDefault();ltab(true)}});
 let th=localStorage.getItem("gn-theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");
-const applyTheme=()=>document.documentElement.dataset.theme=th;$("#r-t").onclick=()=>{th=th==="dark"?"light":"dark";localStorage.setItem("gn-theme",th);applyTheme();if(tabs[ai]==="graph")drawGraph()};
+const applyTheme=()=>document.documentElement.dataset.theme=th;$("#r-t").onclick=()=>{th=th==="dark"?"light":"dark";localStorage.setItem("gn-theme",th);applyTheme();if(tabs[ai]==="graph")drawGraph();else mermaids(document)};
 function openCfg(){$("#f-repo").value=cfg.repo;$("#f-branch").value=cfg.branch;$("#f-name").value=cfg.name||"";$("#f-folder").value=cfg.folder;$("#f-token").value=cfg.token||"";$("#dlg").showModal()}
 $("#cfg").onclick=openCfg;$("#f-cancel").onclick=()=>$("#dlg").close();
 $("#f").onsubmit=e=>{e.preventDefault();localStorage.setItem("gn",JSON.stringify({repo:$("#f-repo").value.trim(),branch:$("#f-branch").value.trim()||"main",name:$("#f-name").value.trim(),folder:$("#f-folder").value.trim(),token:$("#f-token").value.trim()}));location.href=location.pathname+"#/"};
@@ -233,5 +272,44 @@ document.addEventListener("mouseover",e=>{if(!matchMedia("(hover:hover)").matche
 let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener("touchend",e=>{if(innerWidth>900)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dy)>60||Math.abs(dx)<70)return;const b=document.body.classList;
   if(dx>0){if(!b.contains("noright"))b.add("noright");else if(tx<30)b.remove("noleft")}else{if(!b.contains("noleft"))b.add("noleft");else if(tx>innerWidth-30)b.remove("noright")}},{passive:true});
+
+/* ---- v2: diagrams, syntax highlighting, zoom viewer, resizable panels, text size ---- */
+const lib=u=>lib[u]??=new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+let mmN=0;
+async function mermaids(root){const els=[...root.querySelectorAll(".mm")];if(!els.length)return;
+  try{await lib("https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js")}catch{els.forEach(e=>{e.classList.remove("ld");e.textContent="Couldn't load the diagram library (offline?)"});return}
+  const L=th==="light";mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"base",flowchart:{htmlLabels:true,curve:"basis",useMaxWidth:true},
+    themeVariables:{darkMode:!L,background:"transparent",fontFamily:"-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,sans-serif",primaryColor:L?"#ece9fd":"#3a3556",primaryTextColor:L?"#222":"#eee",primaryBorderColor:L?"#705dcf":"#7f6df2",lineColor:L?"#777":"#a3a3a3",secondaryColor:L?"#e8f5e9":"#2f4a3c",tertiaryColor:L?"#f6f6f6":"#2b2b2b",clusterBkg:L?"#f6f6f6":"#262626",clusterBorder:L?"#bbb":"#555",edgeLabelBackground:L?"#fff":"#262626",textColor:L?"#222":"#ddd"}});
+  for(const el of els){const id="mm"+ ++mmN;try{const {svg}=await mermaid.render(id,el.dataset.src);el.classList.remove("ld");el.innerHTML=svg;
+      el.querySelectorAll(".node").forEach(n=>{const sh=n.querySelector("rect,polygon,path,circle,ellipse"),st=sh?.getAttribute("style")||"";
+        if(/fill:\s*#/.test(st)&&!/(^|;)\s*color:/.test(st))n.querySelectorAll("span,p,div,text,tspan").forEach(t=>{t.style.color="#1f1f1f";t.style.fill="#1f1f1f"})})}
+    catch(err){document.getElementById("d"+id)?.remove();el.classList.remove("ld");el.innerHTML='<span class="err">This diagram has a syntax error, showing the source instead.</span>';const p=document.createElement("pre");p.textContent=el.dataset.src;el.append(p)}}}
+const AL={jsx:"javascript",js:"javascript",html:"xml",dockerfile:"bash",text:"plaintext",sh:"bash"};
+async function hl(b){const cs=[...b.querySelectorAll("pre>code")];if(!cs.length)return;
+  try{await lib("https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js")}catch{return}
+  cs.forEach(c=>{const l=((c.className.match(/language-(\S+)/)||[])[1]||"").toLowerCase(),g=AL[l]||l;if(g&&hljs.getLanguage(g))c.innerHTML=hljs.highlight(c.textContent,{language:g,ignoreIllegals:true}).value})}
+const zv=$("#zv"),zs=$("#zs"),Z={x:0,y:0,s:1,W:1,H:1},pts=new Map();
+const zapply=()=>{const v=zs.firstChild;if(v)v.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
+function zfit(){const r=zs.getBoundingClientRect();Z.s=Math.min(r.width/Z.W,r.height/Z.H)*.94;Z.x=(r.width-Z.W*Z.s)/2;Z.y=(r.height-Z.H*Z.s)/2;zapply()}
+function zzoom(f,cx,cy){const r=zs.getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const s=Math.max(.1,Math.min(8,Z.s*f)),k=s/Z.s;Z.x=cx-(cx-Z.x)*k;Z.y=cy-(cy-Z.y)*k;Z.s=s;zapply()}
+function zopen(svg){const c=svg.cloneNode(true),vb=(svg.getAttribute("viewBox")||"").split(/[ ,]+/).map(Number);Z.W=vb[2]||800;Z.H=vb[3]||600;
+  c.setAttribute("width",Z.W);c.setAttribute("height",Z.H);c.style.cssText="position:absolute;left:0;top:0;transform-origin:0 0;max-width:none";zs.replaceChildren(c);zv.hidden=false;zfit()}
+const zclose=()=>{zv.hidden=true;zs.replaceChildren()};
+document.addEventListener("click",e=>{const m=e.target.closest(".mm:not(.ld)"),v=m&&m.querySelector("svg");if(v)zopen(v)});
+$("#zb").onclick=e=>{const k=e.target.closest("button")?.dataset.z;if(k==="+")zzoom(1.3);else if(k==="-")zzoom(1/1.3);else if(k==="0")zfit();else if(k==="x")zclose()};
+zs.onpointerdown=e=>{zs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
+zs.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];
+  if(pts.size===2){const o=[...pts].find(([i])=>i!==e.pointerId)[1],r=zs.getBoundingClientRect(),a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(n[0]-o[0],n[1]-o[1]);if(a)zzoom(b/a,(n[0]+o[0])/2-r.left,(n[1]+o[1])/2-r.top)}
+  else{Z.x+=n[0]-p[0];Z.y+=n[1]-p[1];zapply()}pts.set(e.pointerId,n)};
+zs.onpointerup=zs.onpointercancel=e=>pts.delete(e.pointerId);zs.ondblclick=zfit;
+zs.addEventListener("wheel",e=>{e.preventDefault();const r=zs.getBoundingClientRect();zzoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!zv.hidden)zclose()});
+const W=ls("gn-w",{l:280,r:280}),setW=()=>{const s=document.documentElement.style;s.setProperty("--lw",W.l+"px");s.setProperty("--rw",W.r+"px")};setW();
+[["l","#rz-l",1],["r","#rz-r",-1]].forEach(([k,id,dir])=>{const h=$(id),set=v=>{W[k]=Math.round(Math.max(200,Math.min(560,innerWidth*.5,v)));setW();localStorage.setItem("gn-w",JSON.stringify(W))};
+  h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const x0=e.clientX,w0=W[k];h.classList.add("on");document.body.classList.add("drag");
+    h.onpointermove=m=>set(w0+(m.clientX-x0)*dir);h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;h.classList.remove("on");document.body.classList.remove("drag")}};
+  h.ondblclick=()=>set(280);h.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();set(W[k]+(e.key==="ArrowRight"?1:-1)*dir*16)}}});
+const FS=[15,17,19,21];let fi=ls("gn-fs",1);const setFs=()=>{document.documentElement.style.setProperty("--fs",(FS[fi]??17)+"px");localStorage.setItem("gn-fs",fi)};setFs();
+$("#r-a").onclick=()=>{fi=((+fi||0)+1)%FS.length;setFs()};
 addEventListener("hashchange",route);load();setTimeout(()=>document.body.classList.remove("boot"),500);
 </script></body></html>
