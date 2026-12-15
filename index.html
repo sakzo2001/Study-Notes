@@ -98,34 +98,37 @@ body.noleft #rz-l,body.noright #rz-r{display:none}@media(max-width:900px){.rz{di
 #rib #r-a{font-size:13px;font-weight:700}
 @media(max-width:900px){#left,#right{top:env(safe-area-inset-top,0px)}#body pre{font-size:.8em}.tab{max-width:160px}}
 @media(pointer:coarse){.ib,#rib button{width:40px;height:40px}#rib{width:48px}#left{left:48px}#ftree a,#ftree summary{padding:9px 10px}.res,.bl{padding:10px}}
+
+#shade{z-index:19}@media(max-width:900px){#rib{position:relative;z-index:21}}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:22px}
+.nc{display:block;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);transition:border-color .15s,transform .15s}.nc:hover{border-color:var(--ac);transform:translateY(-1px)}
+.nc b{display:block;font-weight:600}.nc small{display:block;color:var(--mu);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gc{touch-action:none;cursor:grab}.gb{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border:1px solid var(--bd);background:var(--b2);border-radius:10px;cursor:pointer;font-size:16px;z-index:3;transition:background-color .15s}.gb:hover{background:var(--hv)}
+.gh{position:absolute;left:14px;bottom:18px;font-size:12px;color:var(--fa);pointer-events:none}@media(max-width:900px){.gh{display:none}}
 </style></head><body class="boot">
 <div id="app">
-<nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-a" title="Text size" aria-label="Text size">Aa</button><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button><button id="cfg" data-ic="sliders" title="Settings" aria-label="Settings"></button></nav>
+<nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-a" title="Text size" aria-label="Text size">Aa</button><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button></nav>
 <aside id="left"><div class="ph"><button class="ib on" id="lt-f" data-ic="files" aria-label="Files"></button><button class="ib" id="lt-s" data-ic="search" aria-label="Search"></button><span class="vn" id="vn"></span></div>
 <div id="ftree" class="pb"></div><div id="fsearch" class="pb" hidden><input id="sq" placeholder="Search notes…" autocomplete="off"><div id="sr"></div></div></aside><div class="rz" id="rz-l" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize · double-click to reset"></div>
 <section id="center"><div id="tabs"></div><div id="prog"></div><div id="hdr"><button class="ib" id="tl" data-ic="pl" aria-label="Toggle files"></button><button class="ib" id="bk" data-ic="back" aria-label="Back"></button><button class="ib" id="fw" data-ic="fwd" aria-label="Forward"></button><span id="crumb"></span><button class="ib" id="tr" data-ic="pr" aria-label="Toggle backlinks"></button></div><div id="pane"></div></section>
 <div class="rz" id="rz-r" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize · double-click to reset"></div><aside id="right"><div class="ph"><button class="tb on" id="rt-b">Backlinks</button><button class="tb" id="rt-o">Outline</button></div><div id="rbody" class="pb"></div></aside>
-</div><div id="shade"></div><div id="zv" hidden><div id="zs"></div><div id="zb"><button data-z="+" aria-label="Zoom in">+</button><button data-z="-" aria-label="Zoom out">−</button><button data-z="0" aria-label="Fit">⤢</button><button data-z="x" aria-label="Close">✕</button></div></div><div id="st"><span id="idx"></span><span id="stat"></span></div>
-<dialog id="dlg"><form id="f"><h3 style="margin:0">Connect your notes</h3>
-<label>Repository (owner/name)</label><input id="f-repo" placeholder="octocat/my-notes"><label>Branch</label><input id="f-branch" placeholder="main">
-<label>Vault name (optional)</label><input id="f-name" placeholder="Study Notes"><label>Folder inside repo (optional)</label><input id="f-folder">
-<label>Read-only token (leave empty for a public repo)</label><input id="f-token" type="password" placeholder="github_pat_…"><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0 4px"><label>Use on another device: passphrase to protect the token in the link</label><input id="f-pw" type="password" placeholder="choose a passphrase"><button type="button" id="f-link" style="margin-top:8px">Create setup link</button><input id="f-out" readonly placeholder="Your setup link appears here" style="margin-top:8px">
-<menu><button type="button" id="f-cancel">Cancel</button><button>Save</button></menu></form></dialog>
+<div id="shade"></div></div><div id="zv" hidden><div id="zs"></div><div id="zb"><button data-z="+" aria-label="Zoom in">+</button><button data-z="-" aria-label="Zoom out">−</button><button data-z="0" aria-label="Fit">⤢</button><button data-z="x" aria-label="Close">✕</button></div></div><div id="st"><span id="idx"></span><span id="stat"></span></div>
+
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script>
-const DEFAULTS={repo:"",branch:"main",folder:"",name:""};
+const DEFAULTS={repo:"sakzo2001/Study-Notes",branch:"main",folder:"",name:"Study Notes"};
 const IC={files:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',graph:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8 7.5 8 .5M7.5 8l3.5 8M16.5 10l-3.5 6"/>',sliders:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',pl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',pr:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="m15 6-6 6 6 6"/>',fwd:'<path d="m9 6 6 6-6 6"/>'};
 const ic=n=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 document.querySelectorAll("[data-ic]").forEach(b=>b.innerHTML=ic(b.dataset.ic));
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const encp=p=>p.split("/").map(encodeURIComponent).join("/"),base=p=>p.split("/").pop(),title=p=>base(p).replace(/\.md$/i,"");
 const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const cfg={...DEFAULTS,...ls("gn",{})},P=new URLSearchParams(location.search);
+const cfg={...DEFAULTS},P=new URLSearchParams(location.search);
 if(P.get("repo"))cfg.repo=P.get("repo");if(P.get("branch"))cfg.branch=P.get("branch");
 if(!cfg.repo){const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split("/")[1]||"";if(m&&r&&!r.includes("."))cfg.repo=m[1]+"/"+r} // site hosted inside the notes repo: detect it
 const vault=cfg.name||(cfg.repo?cfg.repo.split("/")[1]:"Notes");
-let md=[],names=new Map(),texts=new Map(),cur="",tabs=ls("gn-tabs",[]).filter(x=>typeof x==="string"),ai=0,rtab="bl",BL=[],OL=[];
+let md=[],names=new Map(),texts=new Map(),cur="",tabs=[],ai=0,rtab="bl",BL=[],OL=[];
 const pre=()=>cfg.folder?cfg.folder.replace(/^\/|\/$/g,"")+"/":"";
 async function get(path,type){const full=pre()+path,br=encodeURIComponent(cfg.branch);
   const r=cfg.token?await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${encp(full)}?ref=${br}`,{headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github.raw+json"}})
@@ -147,7 +150,7 @@ const go=k=>{const h="#/"+(k==="graph"?"graph":"n/"+encp(k));location.hash===h?r
 const home=()=>md.find(p=>/^(index|readme|home)\.md$/i.test(base(p)))||md[0];
 function route(){if(!md.length)return;const h=decodeURIComponent(location.hash.slice(1));
   let k=h==="/graph"?"graph":h.startsWith("/n/")?h.slice(3):"";
-  if(k!=="graph"&&!md.includes(k)){k=home();history.replaceState(null,"","#/n/"+encp(k))}
+  if(k!=="graph"&&!md.includes(k))return empty();
   tabs=tabs.filter(x=>x==="graph"||md.includes(x));const i=tabs.indexOf(k);
   if(i>=0)ai=i;else{ai=Math.min(ai,tabs.length);tabs[ai]=k}
   localStorage.setItem("gn-tabs",JSON.stringify(tabs));tabbar();
@@ -155,7 +158,7 @@ function route(){if(!md.length)return;const h=decodeURIComponent(location.hash.s
   k==="graph"?graph():note(k)}
 function tabbar(){$("#tabs").innerHTML=tabs.map((k,i)=>`<div class="tab${i===ai?" on":""}" data-i="${i}"><span>${esc(k==="graph"?"Graph view":title(k))}</span><button data-x="${i}" aria-label="Close tab">${ic("x")}</button></div>`).join("")}
 $("#tabs").onclick=e=>{const x=e.target.closest("[data-x]"),t=e.target.closest(".tab");if(!t)return;
-  if(x){const i=+x.dataset.x;tabs.splice(i,1);if(!tabs.length)tabs=[home()];if(i<ai)ai--;ai=Math.min(ai,tabs.length-1)}else ai=+t.dataset.i;go(tabs[ai])};
+  if(x){const i=+x.dataset.x;tabs.splice(i,1);if(!tabs.length){location.hash==="#/"?route():location.hash="#/";return}if(i<ai)ai--;ai=Math.min(ai,tabs.length-1)}else ai=+t.dataset.i;go(tabs[ai])};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#/n/"]');
   if(a&&(e.shiftKey||e.metaKey||e.ctrlKey)){e.preventDefault();const k=decodeURIComponent(a.getAttribute("href").slice(4));if(!tabs.includes(k))tabs.push(k);ai=tabs.indexOf(k);go(k)}});
 function mark(){document.querySelectorAll("#ftree a").forEach(a=>{const on=a.dataset.path===cur;a.classList.toggle("on",on);
@@ -180,7 +183,7 @@ async function note(p){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"
       img.removeAttribute("src");const f=names.get(base(s).toLowerCase());if(f)try{img.src=URL.createObjectURL(await get(f,"blob"))}catch{}});
     const body=t.replace(FM,"");const words=body.trim().split(/\s+/).filter(Boolean).length;
     window.stats=` ${words} words   ${body.length} characters`;backlinks(p)}
-  catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't load this note (${e.message}). Check the repo name, branch and token in Settings.</div>`}}
+  catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't load this note (${e.message}). Check your connection and reload.</div>`}}
 function backlinks(p){BL=[];texts.forEach((t,q)=>{if(q===p)return;for(const l of t.split("\n"))for(const m of l.matchAll(/\[\[([^\]]+)\]\]/g))if(resolve(m[1])===p){BL.push({q,l:l.trim()});return}});rpanel()}
 function rpanel(){$("#rt-b").classList.toggle("on",rtab==="bl");$("#rt-o").classList.toggle("on",rtab==="ol");
   $("#rbody").innerHTML=rtab==="bl"?(BL.map(x=>`<a class="bl" href="#/n/${encp(x.q)}"><b>${esc(title(x.q))}</b><small>${esc(x.l.replace(/[\[\]]/g,""))}</small></a>`).join("")||'<p class="mu" style="padding:8px">No backlinks found</p>')
@@ -188,25 +191,47 @@ function rpanel(){$("#rt-b").classList.toggle("on",rtab==="bl");$("#rt-o").class
   $("#stat").textContent=cur?`${BL.length} backlinks ${window.stats||""}`:$("#stat").textContent}
 $("#rbody").onclick=e=>{const a=e.target.closest("[data-h]");if(a){e.preventDefault();document.getElementById(a.dataset.h)?.scrollIntoView({behavior:"smooth"});if(innerWidth<=900)document.body.classList.add("noright")}};
 $("#rt-b").onclick=()=>{rtab="bl";rpanel()};$("#rt-o").onclick=()=>{rtab="ol";rpanel()};
-function graph(){cur="";mark();BL=[];OL=[];rpanel();$("#crumb").textContent="Graph view";$("#stat").textContent=md.length+" notes";$("#pane").innerHTML="<canvas id='gc'></canvas>";drawGraph()}
-function drawGraph(){const c=$("#gc");if(!c)return;const pn=$("#pane"),W=pn.clientWidth,H=pn.clientHeight,dpr=devicePixelRatio||1;
-  c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px";const g=c.getContext("2d");g.scale(dpr,dpr);
-  const idx=new Map(md.map((p,i)=>[p,i])),N=md.map((p,i)=>({p,x:W/2+Math.cos(i*6.283/md.length)*W/4+Math.random()*8,y:H/2+Math.sin(i*6.283/md.length)*H/4+Math.random()*8,vx:0,vy:0,d:0})),E=[];
-  texts.forEach((t,p)=>{for(const m of t.matchAll(/\[\[([^\]]+)\]\]/g)){const r=resolve(m[1]);if(r&&r!==p&&idx.has(r)){E.push([idx.get(p),idx.get(r)]);N[idx.get(p)].d++;N[idx.get(r)].d++}}});
-  for(let it=0;it<300;it++){for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){let dx=N[i].x-N[j].x,dy=N[i].y-N[j].y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=900/d2;dx/=d;dy/=d;N[i].vx+=dx*f;N[i].vy+=dy*f;N[j].vx-=dx*f;N[j].vy-=dy*f}
-    E.forEach(([a,b])=>{const A=N[a],B=N[b];let dx=B.x-A.x,dy=B.y-A.y;const d=Math.hypot(dx,dy)||1,f=(d-70)*.02;dx/=d;dy/=d;A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f});
-    N.forEach(n=>{n.vx+=(W/2-n.x)*.004;n.vy+=(H/2-n.y)*.004;n.x+=n.vx*.5;n.y+=n.vy*.5;n.vx*=.6;n.vy*=.6})}
-  if(N.length){const xs=N.map(n=>n.x),ys=N.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min((W-120)/((x1-x0)||1),(H-100)/((y1-y0)||1),3);
-    N.forEach(n=>{n.x=W/2+(n.x-(x0+x1)/2)*s;n.y=H/2+(n.y-(y0+y1)/2)*s})}
-  const cs=getComputedStyle(document.documentElement),ac=cs.getPropertyValue("--ac"),mu=cs.getPropertyValue("--fa"),tx=cs.getPropertyValue("--tx");let hv=-1;
-  const draw=()=>{g.clearRect(0,0,W,H);g.lineWidth=1;E.forEach(([a,b])=>{const hot=a===hv||b===hv;g.strokeStyle=hot?ac:mu;g.globalAlpha=hot?1:.5;g.beginPath();g.moveTo(N[a].x,N[a].y);g.lineTo(N[b].x,N[b].y);g.stroke()});g.globalAlpha=1;
-    g.font="12px -apple-system,system-ui,sans-serif";g.textAlign="center";
-    N.forEach((n,i)=>{g.fillStyle=i===hv?ac:tx;g.globalAlpha=i===hv?1:.8;g.beginPath();g.arc(n.x,n.y,3+Math.min(n.d,8)*.6,0,7);g.fill();g.globalAlpha=1;
-      if(N.length<=40||i===hv){g.fillStyle=tx;g.globalAlpha=.75;g.fillText(title(n.p),n.x,n.y-9);g.globalAlpha=1}})};draw();
-  const near=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=16;N.forEach((n,i)=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;b=i}});return b};
-  c.onpointermove=e=>{const b=near(e);if(b!==hv){hv=b;c.style.cursor=b<0?"default":"pointer";draw()}};
-  c.onclick=e=>{const b=near(e);if(b>=0){const k=N[b].p;if(!tabs.includes(k))tabs.push(k);ai=tabs.indexOf(k);go(k)}}}
-let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tabs[ai]==="graph")drawGraph()},150)}).observe($("#pane"));
+function graph(){cur="";mark();BL=[];OL=[];rpanel();$("#crumb").textContent="Graph view";$("#stat").textContent=md.length+" notes";$("#pane").innerHTML="<canvas id='gc'></canvas><button id='gfit' class='gb' aria-label='Fit graph'>⤢</button><div class='gh'>Drag to move · scroll or pinch to zoom · click a node to open</div>";$("#gfit").onclick=()=>GS&&GS.fit&&GS.fit();drawGraph()}
+let GS=null,gRaf=0;
+function drawGraph(rebuild=true){const c=$("#gc");if(!c)return;cancelAnimationFrame(gRaf);if(GS)GS.drag=null;
+  const pn=$("#pane"),W=pn.clientWidth,H=pn.clientHeight,dpr=devicePixelRatio||1,g=c.getContext("2d");
+  c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px";
+  const cs=getComputedStyle(document.documentElement),col={ac:cs.getPropertyValue("--ac").trim(),ed:cs.getPropertyValue("--fa").trim(),tx:cs.getPropertyValue("--tx").trim()};
+  if(rebuild||!GS){const old=GS?new Map(GS.N.map(n=>[n.p,n])):new Map(),idx=new Map(md.map((p,i)=>[p,i]));
+    const N=md.map((p,i)=>{const o=old.get(p),a=i*2.4,r=40+i*16;return{p,x:o?o.x:Math.cos(a)*r,y:o?o.y:Math.sin(a)*r,vx:0,vy:0,d:0}}),E=[],adj=N.map(()=>new Set());
+    texts.forEach((t,p)=>{if(!idx.has(p))return;for(const m of t.matchAll(/\[\[([^\]]+)\]\]/g)){const r=resolve(m[1]);if(r&&r!==p&&idx.has(r)){const a=idx.get(p),b=idx.get(r);if(!adj[a].has(b)){adj[a].add(b);adj[b].add(a);E.push([a,b]);N[a].d++;N[b].d++}}}});
+    GS={N,E,adj,hv:-1,alpha:.3,drag:null,fresh:!old.size||E.length!==(GS?GS.E.length:-1),cam:GS?GS.cam:{k:1,x:W/2,y:H/2}}}
+  const S=GS,{N,E,adj}=S,R=n=>4+Math.min(n.d,10)*.8;
+  const tick=()=>{const a=S.alpha;for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){let dx=N[i].x-N[j].x,dy=N[i].y-N[j].y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=1400/d2*a;dx/=d;dy/=d;N[i].vx+=dx*f;N[i].vy+=dy*f;N[j].vx-=dx*f;N[j].vy-=dy*f}
+    E.forEach(([p,q])=>{const A=N[p],B=N[q];let dx=B.x-A.x,dy=B.y-A.y;const d=Math.hypot(dx,dy)||1,f=(d-80)*.03*a;dx/=d;dy/=d;A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f});
+    N.forEach(n=>{if(n===S.drag){n.vx=n.vy=0;return}n.vx-=n.x*.006*a;n.vy-=n.y*.006*a;n.x+=n.vx;n.y+=n.vy;n.vx*=.6;n.vy*=.6});S.alpha*=.985};
+  const draw=()=>{g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const{k,x,y}=S.cam,hv=S.hv,nb=hv>=0?adj[hv]:null;g.translate(x,y);g.scale(k,k);g.lineWidth=1/k;
+    E.forEach(([p,q])=>{const hot=p===hv||q===hv;g.strokeStyle=hot?col.ac:col.ed;g.globalAlpha=hot?1:nb?.1:.55;g.beginPath();g.moveTo(N[p].x,N[p].y);g.lineTo(N[q].x,N[q].y);g.stroke()});
+    g.font=`${12/k}px -apple-system,system-ui,sans-serif`;g.textAlign="center";
+    N.forEach((n,i)=>{const on=i===hv,rel=nb&&(on||nb.has(i)),dim=nb&&!rel;g.globalAlpha=dim?.2:1;g.fillStyle=on?col.ac:col.tx;g.beginPath();g.arc(n.x,n.y,R(n),0,7);g.fill();
+      if(k>.7||rel||N.length<=30){g.globalAlpha=dim?.15:.85;g.fillStyle=col.tx;g.fillText(title(n.p),n.x,n.y-R(n)-5/k)}});g.globalAlpha=1};
+  let run=false,dirty=true;const loop=()=>{run=true;if(!c.isConnected){run=false;return}if(S.alpha>.004||S.drag)tick();else if(!dirty){run=false;return}dirty=false;draw();gRaf=requestAnimationFrame(loop)};
+  const kick=()=>{dirty=true;if(!run)loop()};
+  const fit=()=>{if(!N.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;N.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)});
+    const k=Math.min((W-100)/((x1-x0)||1),(H-100)/((y1-y0)||1),2.2);S.cam.k=k;S.cam.x=W/2-(x0+x1)/2*k;S.cam.y=H/2-(y0+y1)/2*k;kick()};
+  S.fit=fit;if(S.fresh){for(let i=0;i<220;i++){S.alpha=1;tick()}S.alpha=.25;S.fresh=false;fit()}
+  const ps=new Map(),pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},world=(sx,sy)=>[(sx-S.cam.x)/S.cam.k,(sy-S.cam.y)/S.cam.k];
+  const hit=(sx,sy)=>{const[wx,wy]=world(sx,sy);let b=-1,bd=1e9;N.forEach((n,i)=>{const d=Math.hypot(n.x-wx,n.y-wy);if(d<(R(n)+8)/S.cam.k&&d<bd){bd=d;b=i}});return b};
+  const zoomAt=(f,sx,sy)=>{const m=S.cam,k=Math.max(.15,Math.min(5,m.k*f)),r=k/m.k;m.x=sx-(sx-m.x)*r;m.y=sy-(sy-m.y)*r;m.k=k;kick()};
+  let moved=0,down=-1;
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const[sx,sy]=pos(e);ps.set(e.pointerId,[sx,sy]);moved=0;
+    if(ps.size===1){down=hit(sx,sy);if(down>=0){S.drag=N[down];S.hv=down;S.alpha=Math.max(S.alpha,.3)}}else{S.drag=null;down=-1}kick()};
+  c.onpointermove=e=>{const[sx,sy]=pos(e),p=ps.get(e.pointerId);
+    if(!p){const h=hit(sx,sy);if(h!==S.hv){S.hv=h;c.style.cursor=h<0?"grab":"pointer";kick()}return}
+    if(ps.size===2){const o=[...ps].find(([i])=>i!==e.pointerId)[1],a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(sx-o[0],sy-o[1]);moved=99;if(a)zoomAt(b/a,(sx+o[0])/2,(sy+o[1])/2)}
+    else{moved+=Math.abs(sx-p[0])+Math.abs(sy-p[1]);if(S.drag){const[wx,wy]=world(sx,sy);S.drag.x=wx;S.drag.y=wy;S.alpha=Math.max(S.alpha,.3)}else{S.cam.x+=sx-p[0];S.cam.y+=sy-p[1]}}
+    ps.set(e.pointerId,[sx,sy]);kick()};
+  c.onpointerup=c.onpointercancel=e=>{if(!ps.delete(e.pointerId)||ps.size)return;const d=down;S.drag=null;down=-1;
+    if(d>=0&&moved<6&&e.type==="pointerup"){const k=N[d].p;if(!tabs.includes(k))tabs.push(k);ai=tabs.indexOf(k);go(k);return}
+    if(e.pointerType!=="mouse")S.hv=-1;kick()};
+  c.onwheel=e=>{e.preventDefault();const[sx,sy]=pos(e);zoomAt(e.deltaY<0?1.12:1/1.12,sx,sy)};
+  c.ondblclick=e=>{const[sx,sy]=pos(e);if(hit(sx,sy)<0)fit()};kick()}
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tabs[ai]==="graph")drawGraph(false)},150)}).observe($("#pane"));
 function tree(paths){const r={};for(const p of paths){let n=r;const s=p.split("/");s.forEach((x,i)=>{if(i===s.length-1)n[x]=p;else n=n[x]??={}})}return r}
 function draw(node,el){Object.keys(node).sort((a,b)=>(typeof node[a]==="string")-(typeof node[b]==="string")||a.localeCompare(b)).forEach(k=>{const v=node[k];
   if(typeof v==="string"){const a=document.createElement("a");a.href="#/n/"+encp(v);a.textContent=k.replace(/\.md$/i,"");a.dataset.path=v;el.append(a)}
@@ -226,41 +251,19 @@ $("#shade").onclick=()=>document.body.classList.add("noleft","noright");
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&/^[ko]$/i.test(e.key)){e.preventDefault();ltab(true)}});
 let th=localStorage.getItem("gn-theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");
 const applyTheme=()=>document.documentElement.dataset.theme=th;$("#r-t").onclick=()=>{th=th==="dark"?"light":"dark";localStorage.setItem("gn-theme",th);applyTheme();if(tabs[ai]==="graph")drawGraph();else mermaids(document)};
-function openCfg(){$("#f-repo").value=cfg.repo;$("#f-branch").value=cfg.branch;$("#f-name").value=cfg.name||"";$("#f-folder").value=cfg.folder;$("#f-token").value=cfg.token||"";$("#dlg").showModal()}
-$("#cfg").onclick=openCfg;$("#f-cancel").onclick=()=>$("#dlg").close();
-$("#f").onsubmit=e=>{e.preventDefault();localStorage.setItem("gn",JSON.stringify({repo:$("#f-repo").value.trim(),branch:$("#f-branch").value.trim()||"main",name:$("#f-name").value.trim(),folder:$("#f-folder").value.trim(),token:$("#f-token").value.trim()}));location.href=location.pathname+"#/"};
 async function index(){let i=0,n=0;const w=async()=>{while(i<md.length){try{await text(md[i++])}catch{}$("#idx").textContent=`Indexing ${++n}/${md.length}`}};
-  await Promise.all([w(),w(),w(),w(),w(),w()]);$("#idx").textContent="";if(tabs[ai]==="graph")drawGraph();else if(cur)backlinks(cur)}
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
-async function ckey(pw,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:300000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function enc(txt,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await ckey(pw,salt),new TextEncoder().encode(txt));return[b64u(salt),b64u(iv),b64u(ct)].join(".")}
-async function dec(s,pw){const [a,b,c]=s.split(".").map(unb64u);return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b},await ckey(pw,a),c))}
-$("#f-link").onclick=async()=>{const repo=$("#f-repo").value.trim();if(!repo)return;const tok=$("#f-token").value.trim(),pw=$("#f-pw").value;
-  const d={r:repo,b:$("#f-branch").value.trim()||"main",n:$("#f-name").value.trim(),f:$("#f-folder").value.trim()};
-  if(tok){if(pw)d.e=await enc(tok,pw);else{if(!confirm("No passphrase: anyone who gets this link can read your notes. Continue?"))return;d.t=tok}}
-  const o=$("#f-out");o.value=location.origin+location.pathname+"#setup="+b64u(new TextEncoder().encode(JSON.stringify(d)));o.select();try{await navigator.clipboard.writeText(o.value)}catch{}};
-async function setupFromHash(){const m=location.hash.match(/^#setup=(.+)$/);if(!m)return false;
-  try{const d=JSON.parse(new TextDecoder().decode(unb64u(m[1])));let t=d.t||"";
-    if(d.e){for(let i=0;i<3&&!t;i++){const pw=prompt("Enter your passphrase to unlock your notes");if(pw===null)break;try{t=await dec(d.e,pw)}catch{alert("Wrong passphrase")}}
-      if(!t){history.replaceState(null,"",location.pathname+"#/");return false}}
-    localStorage.setItem("gn",JSON.stringify({repo:d.r,branch:d.b||"main",name:d.n||"",folder:d.f||"",token:t}))}
-  catch{history.replaceState(null,"",location.pathname+"#/");return false}
-  history.replaceState(null,"",location.pathname+"#/");location.reload();return true}
-async function load(){if(await setupFromHash())return;applyTheme();$("#vn").textContent=vault;
+  await Promise.all([w(),w(),w(),w(),w(),w()]);$("#idx").textContent="";if(tabs[ai]==="graph")drawGraph();else if(cur)backlinks(cur);else empty()}
+async function load(){applyTheme();$("#vn").textContent=vault;
   if(innerWidth<=900)document.body.classList.add("noleft","noright");else if(innerWidth<1150)document.body.classList.add("noright");
-  if(!cfg.repo){$("#pane").innerHTML='<div class="doc"><h1 class="it">Welcome</h1><p class="mu">Public repo: enter owner/name, no token needed. Private repo: add a read-only token once. On your other devices, use a setup link instead of typing it again.</p><button id="go" style="padding:10px 16px;border-radius:6px;border:0;background:var(--ac);color:#fff;cursor:pointer">Connect notes</button></div>';$("#go").onclick=openCfg;return}
+  
   try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`,{headers:cfg.token?{Authorization:"Bearer "+cfg.token}:{}});
-    if(!r.ok)throw new Error(r.status);
-    const all=(await r.json()).tree.filter(e=>e.type==="blob"&&e.path.startsWith(pre())).map(e=>e.path.slice(pre().length));
+    let all;if(r.ok){all=(await r.json()).tree.filter(e=>e.type==="blob"&&e.path.startsWith(pre())).map(e=>e.path.slice(pre().length));try{localStorage.setItem("gn-tree",JSON.stringify({k:cfg.repo+"@"+cfg.branch,all}))}catch{}}else{const c=ls("gn-tree",null);if(!c||c.k!==cfg.repo+"@"+cfg.branch)throw new Error(r.status);all=c.all}
     md=all.filter(p=>/\.md$/i.test(p)&&!p.split("/").some(s=>s[0]==="."));
     all.forEach(p=>names.set(/\.md$/i.test(p)?title(p).toLowerCase():base(p).toLowerCase(),p));
     draw(tree(md),$("#ftree"));
     if(!md.length){$("#pane").innerHTML='<div class="doc mu">No notes found yet. Push your vault from Obsidian, then reload.</div>';return}
     route();index()}
-  catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't read ${esc(cfg.repo)} (error ${e.message}). A 404 means the repo name, branch or token is wrong. Open Settings (the sliders icon) to fix it.</div>`}}
+  catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't read ${esc(cfg.repo)} (error ${e.message}). GitHub may be rate-limiting this network; wait a minute and reload.</div>`}}
 $("#pane").addEventListener("scroll",()=>{const p=$("#pane"),m=p.scrollHeight-p.clientHeight;$("#prog").style.width=(m>0&&!$("#gc")?p.scrollTop/m*100:0)+"%"},{passive:true});
 $("#bk").onclick=()=>history.back();$("#fw").onclick=()=>history.forward();
 let pt;const pv=document.createElement("div");pv.id="pv";document.body.append(pv);
@@ -269,12 +272,13 @@ document.addEventListener("mouseover",e=>{if(!matchMedia("(hover:hover)").matche
     pv.innerHTML=`<b>${esc(title(p))}</b>${esc(texts.get(p).replace(FM,"").replace(/[#*_`>\[\]]/g,"").trim().slice(0,260))}`;
     const r=a.getBoundingClientRect();pv.style.left=Math.max(8,Math.min(r.left,innerWidth-360))+"px";
     if(r.bottom>innerHeight-200){pv.style.top="auto";pv.style.bottom=(innerHeight-r.top+8)+"px"}else{pv.style.bottom="auto";pv.style.top=(r.bottom+8)+"px"}pv.classList.add("on")},350)});
-let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-addEventListener("touchend",e=>{if(innerWidth>900)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dy)>60||Math.abs(dx)<70)return;const b=document.body.classList;
+let tx=0,ty=0,tn=false;addEventListener("touchstart",e=>{tn=!!e.target.closest("#gc,#zs");tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(innerWidth>900||tn)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dy)>60||Math.abs(dx)<70)return;const b=document.body.classList;
   if(dx>0){if(!b.contains("noright"))b.add("noright");else if(tx<30)b.remove("noleft")}else{if(!b.contains("noleft"))b.add("noleft");else if(tx>innerWidth-30)b.remove("noright")}},{passive:true});
 
 /* ---- v2: diagrams, syntax highlighting, zoom viewer, resizable panels, text size ---- */
-const lib=u=>lib[u]??=new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+function empty(){tabs=tabs.filter(x=>x==="graph"||md.includes(x));ai=tabs.length;cur="";mark();BL=[];OL=[];rpanel();tabbar();$("#crumb").textContent="";$("#stat").textContent=md.length+" notes";document.title=vault;
+  $("#pane").innerHTML=`<div class="doc"><h1 class="it">${esc(vault)}</h1><p class="mu">Pick a note to start reading.</p><div class="nl">${md.slice().sort((a,b)=>title(a).localeCompare(title(b))).map(p=>`<a class="nc" href="#/n/${encp(p)}"><b>${esc(title(p))}</b><small>${esc(snip(p)||"Empty note")}</small></a>`).join("")}</div></div>`} const lib=u=>lib[u]??=new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
 let mmN=0;
 async function mermaids(root){const els=[...root.querySelectorAll(".mm")];if(!els.length)return;
   try{await lib("https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js")}catch{els.forEach(e=>{e.classList.remove("ld");e.textContent="Couldn't load the diagram library (offline?)"});return}
