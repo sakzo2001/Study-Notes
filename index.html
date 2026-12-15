@@ -115,6 +115,20 @@ body.noleft #rz-l,body.noright #rz-r{display:none}
 .rz::after{inset:0 9px}.rz::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:46px;margin:-23px 0 0 -2px;border-radius:2px;background:var(--fa);opacity:.75;transition:background-color .15s,opacity .15s}
 .rz.on::before{background:var(--ac);opacity:1}}
 @media(max-width:900px) and (pointer:coarse){#rz-l{left:calc(48px + min(var(--lw),100vw - 56px) - 11px)}}
+
+/* ---- VS Code style code colours (Dark+ / Light+) ---- */
+:root{--cbg:#18181b;--cfg:#d4d4d4;--c-kw:#569cd6;--c-ctl:#c586c0;--c-str:#ce9178;--c-num:#b5cea8;--c-cm:#6a9955;--c-fn:#dcdcaa;--c-ty:#4ec9b0;--c-var:#9cdcfe;--c-re:#d16969;--c-pu:#9a9a9a}
+:root[data-theme=light]{--cbg:#f7f7f9;--cfg:#1f1f1f;--c-kw:#0000ff;--c-ctl:#af00db;--c-str:#a31515;--c-num:#098658;--c-cm:#008000;--c-fn:#795e26;--c-ty:#267f99;--c-var:#001080;--c-re:#811f3f;--c-pu:#6b6b6b}
+#body pre{background:var(--cbg)}#body pre code{color:var(--cfg)}#body :not(pre)>code{color:var(--c-str);background:var(--cd)}
+.hljs-keyword,.hljs-literal,.hljs-selector-tag,.hljs-doctag{color:var(--c-kw)}
+.hljs-string,.hljs-char,.hljs-template-tag,.hljs-meta .hljs-string{color:var(--c-str)}.hljs-subst{color:var(--cfg)}
+.hljs-number,.hljs-bullet{color:var(--c-num)}.hljs-regexp,.hljs-link{color:var(--c-re)}
+.hljs-comment,.hljs-quote{color:var(--c-cm);font-style:normal}
+.hljs-title,.hljs-title.function_,.hljs-section{color:var(--c-fn)}.hljs-title.class_,.hljs-type,.hljs-built_in,.hljs-class .hljs-title{color:var(--c-ty)}
+.hljs-variable,.hljs-params,.hljs-property,.hljs-attr,.hljs-attribute,.hljs-template-variable,.hljs-symbol,.hljs-selector-attr,.hljs-selector-pseudo{color:var(--c-var)}
+.hljs-tag,.hljs-name,.hljs-selector-class,.hljs-selector-id{color:var(--c-kw)}.hljs-tag .hljs-attr{color:var(--c-var)}.hljs-tag .hljs-string{color:var(--c-str)}
+.hljs-meta,.hljs-meta .hljs-keyword{color:var(--c-ctl)}.hljs-operator,.hljs-punctuation{color:var(--c-pu)}
+.hljs-addition{color:var(--c-num)}.hljs-deletion{color:var(--c-re)}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}
 </style></head><body class="boot">
 <div id="app">
 <nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-a" title="Text size" aria-label="Text size">Aa</button><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button></nav>
@@ -301,7 +315,8 @@ async function mermaids(root){const els=[...root.querySelectorAll(".mm")];if(!el
 const AL={jsx:"javascript",js:"javascript",html:"xml",dockerfile:"bash",text:"plaintext",sh:"bash"};
 async function hl(b){const cs=[...b.querySelectorAll("pre>code")];if(!cs.length)return;
   try{await lib("https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js")}catch{return}
-  cs.forEach(c=>{const l=((c.className.match(/language-(\S+)/)||[])[1]||"").toLowerCase(),g=AL[l]||l;if(g&&hljs.getLanguage(g))c.innerHTML=hljs.highlight(c.textContent,{language:g,ignoreIllegals:true}).value})}
+  if(cs.some(c=>/language-dockerfile/.test(c.className)))try{await lib("https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/dockerfile.min.js")}catch{}
+  cs.forEach(c=>{const l=((c.className.match(/language-(\S+)/)||[])[1]||"").toLowerCase(),g=l==="dockerfile"&&hljs.getLanguage("dockerfile")?"dockerfile":AL[l]||l;if(g&&hljs.getLanguage(g))c.innerHTML=hljs.highlight(c.textContent,{language:g,ignoreIllegals:true}).value})}
 const zv=$("#zv"),zs=$("#zs"),Z={x:0,y:0,s:1,W:1,H:1},pts=new Map();
 const zapply=()=>{const v=zs.firstChild;if(v)v.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
 function zfit(){const r=zs.getBoundingClientRect();Z.s=Math.min(r.width/Z.W,r.height/Z.H)*.94;Z.x=(r.width-Z.W*Z.s)/2;Z.y=(r.height-Z.H*Z.s)/2;zapply()}
