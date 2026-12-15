@@ -1,62 +1,75 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Notes</title>
 <style>
-:root{--b1:#1e1e1e;--b2:#262626;--hv:#333;--bd:#363636;--tx:#dadada;--mu:#a3a3a3;--fa:#707070;--ac:#7f6df2;--ln:#a99cf7;--cd:#2b2b2b;--tg:rgba(127,109,242,.22);color-scheme:dark}
+:root{--b1:#1e1e1e;--b2:#262626;--hv:#333;--bd:#363636;--tx:#dadada;--mu:#a3a3a3;--fa:#707070;--ac:#7f6df2;--ln:#a99cf7;--cd:#2b2b2b;--tg:rgba(127,109,242,.22);--sb:calc(24px + env(safe-area-inset-bottom,0px));--ez:cubic-bezier(.4,0,.2,1);color-scheme:dark}
 :root[data-theme=light]{--b1:#fff;--b2:#f6f6f6;--hv:#e9e9e9;--bd:#e3e3e3;--tx:#222;--mu:#5c5c5c;--fa:#999;--ac:#705dcf;--ln:#705dcf;--cd:#f1f1f1;--tg:rgba(112,93,207,.15);color-scheme:light}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow:hidden}body{background:var(--b1);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}body{background:var(--b1);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s}
+.boot *{transition:none!important}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-#app{position:fixed;inset:0 0 24px 0;display:flex}
-#rib{width:44px;flex:none;background:var(--b2);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px}
-#rib .sp{flex:1}.ib,#rib button{width:34px;height:34px;border:0;background:none;border-radius:6px;color:var(--mu);display:grid;place-items:center;padding:0;cursor:pointer}
-.ib:hover,#rib button:hover,.ib.on{background:var(--hv);color:var(--tx)}
-#left,#right{width:280px;flex:none;background:var(--b2);display:flex;flex-direction:column;min-width:0}#left{border-right:1px solid var(--bd)}#right{border-left:1px solid var(--bd)}
-body.noleft #left,body.noright #right{display:none}
+#app{position:fixed;inset:0 0 var(--sb) 0;display:flex}
+#rib{width:44px;flex:none;background:var(--b2);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;transition:background-color .2s}
+#rib .sp{flex:1}.ib,#rib button{width:34px;height:34px;border:0;background:none;border-radius:8px;color:var(--mu);display:grid;place-items:center;padding:0;cursor:pointer;transition:background-color .15s,color .15s,transform .1s}
+.ib:hover,#rib button:hover,.ib.on{background:var(--hv);color:var(--tx)}.ib:active,#rib button:active{transform:scale(.92)}
+#left,#right{width:280px;flex:none;background:var(--b2);display:flex;flex-direction:column;min-width:0;overflow:hidden;transition:width .24s var(--ez),background-color .2s}
+#left>*,#right>*{min-width:279px}#left{border-right:1px solid var(--bd)}#right{border-left:1px solid var(--bd)}
+body.noleft #left,body.noright #right{width:0;border-width:0}
 .ph{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--bd);height:36px}.vn{margin-left:auto;color:var(--fa);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tb{border:0;background:none;padding:4px 10px;border-radius:6px;color:var(--mu);cursor:pointer}.tb.on{background:var(--hv);color:var(--tx)}
+.tb{border:0;background:none;padding:4px 10px;border-radius:6px;color:var(--mu);cursor:pointer;transition:background-color .15s,color .15s}.tb.on{background:var(--hv);color:var(--tx)}
 .pb{flex:1;overflow:auto;padding:8px}
-#ftree a,#ftree summary{display:block;padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
-#ftree a:hover,#ftree summary:hover{background:var(--hv)}#ftree a.on{background:var(--tg);color:var(--ln)}
+#ftree a,#ftree summary{display:block;padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx);transition:background-color .12s,color .12s}
+#ftree a:hover,#ftree summary:hover{background:var(--hv)}#ftree a.on{background:var(--tg);color:var(--ln);font-weight:500}
 #ftree summary{list-style:none;color:var(--mu)}#ftree summary::-webkit-details-marker{display:none}
-#ftree summary::before{content:"›";display:inline-block;width:14px;transition:transform .1s}#ftree details[open]>summary::before{transform:rotate(90deg)}
+#ftree summary::before{content:"›";display:inline-block;width:14px;transition:transform .15s var(--ez)}#ftree details[open]>summary::before{transform:rotate(90deg)}
 #ftree details>div{margin-left:12px;border-left:1px solid var(--bd);padding-left:4px}
-#sq{width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--b1);margin-bottom:8px}#sq:focus{border-color:var(--ac);outline:none}
-.res{display:block;padding:7px 8px;border-radius:5px}.res:hover{background:var(--hv)}.res small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#center{flex:1;min-width:0;display:flex;flex-direction:column}
-#tabs{display:flex;height:36px;flex:none;background:var(--b2);border-bottom:1px solid var(--bd);overflow-x:auto}
-.tab{display:flex;align-items:center;gap:6px;padding:0 6px 0 14px;border-right:1px solid var(--bd);color:var(--mu);white-space:nowrap;cursor:pointer;max-width:220px}
-.tab span{overflow:hidden;text-overflow:ellipsis}.tab.on{background:var(--b1);color:var(--tx)}.tab button{border:0;background:none;color:inherit;padding:4px;border-radius:4px;cursor:pointer;display:grid;opacity:.7}.tab button:hover{background:var(--hv)}
-#hdr{display:flex;align-items:center;gap:8px;padding:4px 8px;flex:none}#crumb{flex:1;text-align:center;color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pane{flex:1;overflow:auto;position:relative}#pane canvas{display:block}
-.doc{max-width:700px;margin:0 auto;padding:24px 24px 120px}.mu{color:var(--mu)}.err{color:#e5586b}
-.doc h1.it{font-size:2em;line-height:1.2;margin:0 0 .6em}
-.props{border:1px solid var(--bd);border-radius:6px;padding:8px 12px;margin:0 0 1.4em;font-size:13px}.props div{display:flex;gap:12px;padding:2px 0}.props b{width:90px;flex:none;color:var(--mu);font-weight:400}
-#body{font-size:16px;line-height:1.55}#body p{margin:0 0 1em}
+#sq{width:100%;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--b1);margin-bottom:8px;transition:border-color .15s}#sq:focus{border-color:var(--ac);outline:none}
+.res{display:block;padding:8px;border-radius:6px;transition:background-color .12s}.res:hover{background:var(--hv)}.res small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#center{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+#tabs{display:flex;height:36px;flex:none;background:var(--b2);border-bottom:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;transition:background-color .2s}
+.tab{display:flex;align-items:center;gap:6px;padding:0 6px 0 14px;border-right:1px solid var(--bd);color:var(--mu);white-space:nowrap;cursor:pointer;max-width:220px;transition:background-color .15s,color .15s}
+.tab span{overflow:hidden;text-overflow:ellipsis}.tab.on{background:var(--b1);color:var(--tx);box-shadow:inset 0 2px 0 var(--ac)}.tab:hover:not(.on){background:var(--hv)}
+.tab button{border:0;background:none;color:inherit;padding:4px;border-radius:4px;cursor:pointer;display:grid;opacity:.6;transition:opacity .15s,background-color .15s}.tab button:hover{background:var(--hv);opacity:1}
+#prog{position:absolute;top:36px;left:0;height:2px;width:0;background:var(--ac);z-index:5;transition:width .12s linear}
+#hdr{display:flex;align-items:center;gap:4px;padding:4px 8px;flex:none}#crumb{flex:1;text-align:center;color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}
+#pane{flex:1;overflow:auto;position:relative;overscroll-behavior:contain}#pane canvas{display:block}
+.doc{max-width:700px;margin:0 auto;padding:24px 24px 120px;animation:fi .22s var(--ez) both}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.mu{color:var(--mu)}.err{color:#e5586b}
+.sk{height:14px;border-radius:7px;margin:14px 0;background:linear-gradient(90deg,var(--hv),var(--bd),var(--hv));background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.doc h1.it{font-size:2em;line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
+.props{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;margin:0 0 1.4em;font-size:13px}.props div{display:flex;gap:12px;padding:2px 0}.props b{width:90px;flex:none;color:var(--mu);font-weight:400}
+#body{font-size:16px;line-height:1.6;text-wrap:pretty}#body p{margin:0 0 1em}
 #body h1,#body h2,#body h3,#body h4{line-height:1.2;margin:1.4em 0 .5em;scroll-margin-top:12px}#body h1{font-size:2em}#body h2{font-size:1.6em}#body h3{font-size:1.37em}#body h4{font-size:1.25em}
-#body a{color:var(--ln)}#body a:hover{text-decoration:underline}#body a.miss{opacity:.6}
+#body a{color:var(--ln);text-underline-offset:3px;transition:opacity .15s}#body a:hover{text-decoration:underline}#body a.miss{opacity:.6}
 #body ul,#body ol{padding-left:1.6em}#body li{margin:.2em 0}
 #body code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--cd);padding:.1em .35em;border-radius:4px}
-#body pre{background:var(--cd);padding:12px 16px;border-radius:6px;overflow:auto}#body pre code{padding:0;background:none}
+#body pre{background:var(--cd);padding:14px 16px;border-radius:8px;overflow:auto;position:relative}#body pre code{padding:0;background:none}
+.cp{position:absolute;top:6px;right:6px;border:1px solid var(--bd);background:var(--b2);border-radius:6px;font-size:12px;padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .15s}pre:hover .cp,.cp:focus{opacity:1}@media(hover:none){.cp{opacity:.85}}
 #body blockquote{margin:1em 0;padding:0 0 0 1em;border-left:2px solid var(--ac)}#body hr{border:0;border-top:1px solid var(--bd);margin:2em 0}
-#body img{max-width:100%;border-radius:4px}#body table{border-collapse:collapse;display:block;overflow:auto}#body td,#body th{border:1px solid var(--bd);padding:6px 12px}
+#body img{max-width:100%;border-radius:6px}#body table{border-collapse:collapse;display:block;overflow:auto}#body td,#body th{border:1px solid var(--bd);padding:6px 12px}
 .tag{background:var(--tg);color:var(--ln);border-radius:12px;padding:1px 8px;font-size:.85em}
-#body .callout{--co:8,109,221;background:rgba(var(--co),.12);border:0;border-radius:6px;padding:12px 16px;margin:1em 0}
+#body .callout{--co:8,109,221;background:rgba(var(--co),.12);border:0;border-radius:8px;padding:12px 16px;margin:1em 0}
 .callout .ct{display:block;font-weight:600;color:rgb(var(--co));text-transform:capitalize;margin-bottom:4px}
 .callout.tip,.callout.hint{--co:0,191,188}.callout.warning,.callout.caution,.callout.question,.callout.help{--co:236,117,0}.callout.danger,.callout.error,.callout.bug,.callout.failure{--co:233,49,71}.callout.success,.callout.check,.callout.done{--co:8,185,78}.callout.example{--co:120,82,238}.callout.quote{--co:158,158,158}
-.bl{padding:8px;border-radius:6px}.bl:hover{background:var(--hv)}.bl b{display:block;font-weight:500}.bl small{color:var(--mu);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ol{display:block;padding:3px 8px;color:var(--mu);border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ol:hover{background:var(--hv);color:var(--tx)}
-#st{position:fixed;left:0;right:0;bottom:0;height:24px;background:var(--b2);border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:12px;color:var(--mu);z-index:30}
-dialog{background:var(--b2);color:var(--tx);border:1px solid var(--bd);border-radius:12px;width:min(440px,92vw)}dialog::backdrop{background:#0009}
-dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mu)}dialog input:not(#sq){width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--b1)}
-dialog menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:20px 0 0}dialog button{border:1px solid var(--bd);background:var(--b1);border-radius:6px;padding:8px 14px;cursor:pointer}dialog button:last-child{background:var(--ac);border-color:var(--ac);color:#fff}
-#shade{display:none;position:fixed;inset:0 0 24px;z-index:19;background:#0006}
-@media(max-width:900px){#left,#right{position:fixed;top:0;bottom:24px;z-index:20;width:min(86%,320px);box-shadow:0 0 30px #0009}#left{left:44px}#right{right:0}
-body:not(.noleft) #shade,body:not(.noright) #shade{display:block}.doc{padding:16px 16px 120px}}
-</style></head><body>
+.bl{display:block;padding:8px;border-radius:6px;transition:background-color .12s}.bl:hover{background:var(--hv)}.bl b{display:block;font-weight:500}.bl small{color:var(--mu);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol{display:block;padding:4px 8px;color:var(--mu);border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background-color .12s,color .12s}.ol:hover{background:var(--hv);color:var(--tx)}
+#pv{position:fixed;z-index:40;max-width:340px;background:var(--b2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px #0006;font-size:13px;color:var(--mu);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s}
+#pv.on{opacity:1;transform:none}#pv b{display:block;color:var(--tx);margin-bottom:4px;font-size:14px}
+#st{position:fixed;left:0;right:0;bottom:0;height:var(--sb);background:var(--b2);border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start;padding:4px 12px 0;font-size:12px;color:var(--mu);z-index:30}
+dialog{background:var(--b2);color:var(--tx);border:1px solid var(--bd);border-radius:14px;width:min(440px,92vw);animation:fi .2s var(--ez)}dialog::backdrop{background:#0009}
+dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mu)}dialog input:not(#sq){width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--b1)}
+dialog menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:20px 0 0}dialog button{border:1px solid var(--bd);background:var(--b1);border-radius:8px;padding:8px 14px;cursor:pointer}dialog button:last-child{background:var(--ac);border-color:var(--ac);color:#fff}
+#shade{display:none;position:fixed;inset:0 0 var(--sb);z-index:19;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s}
+@media(max-width:900px){
+#left,#right{position:fixed;top:0;bottom:var(--sb);z-index:20;width:min(86%,320px)!important;box-shadow:0 0 30px #0009;transition:transform .26s var(--ez),visibility .26s,background-color .2s}
+#left>*,#right>*{min-width:0}body.noleft #left,body.noright #right{border-width:1px}
+#left{left:44px}#right{right:0}body.noleft #left{transform:translateX(calc(-100% - 44px));visibility:hidden}body.noright #right{transform:translateX(100%);visibility:hidden}
+#shade{display:block}body:not(.noleft) #shade,body:not(.noright) #shade{opacity:1;pointer-events:auto}.doc{padding:16px 16px 120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="boot">
 <div id="app">
 <nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><span class="sp"></span><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button><button id="cfg" data-ic="sliders" title="Settings" aria-label="Settings"></button></nav>
 <aside id="left"><div class="ph"><button class="ib on" id="lt-f" data-ic="files" aria-label="Files"></button><button class="ib" id="lt-s" data-ic="search" aria-label="Search"></button><span class="vn" id="vn"></span></div>
 <div id="ftree" class="pb"></div><div id="fsearch" class="pb" hidden><input id="sq" placeholder="Search notes…" autocomplete="off"><div id="sr"></div></div></aside>
-<section id="center"><div id="tabs"></div><div id="hdr"><button class="ib" id="tl" data-ic="pl" aria-label="Toggle files"></button><span id="crumb"></span><button class="ib" id="tr" data-ic="pr" aria-label="Toggle backlinks"></button></div><div id="pane"></div></section>
+<section id="center"><div id="tabs"></div><div id="prog"></div><div id="hdr"><button class="ib" id="tl" data-ic="pl" aria-label="Toggle files"></button><button class="ib" id="bk" data-ic="back" aria-label="Back"></button><button class="ib" id="fw" data-ic="fwd" aria-label="Forward"></button><span id="crumb"></span><button class="ib" id="tr" data-ic="pr" aria-label="Toggle backlinks"></button></div><div id="pane"></div></section>
 <aside id="right"><div class="ph"><button class="tb on" id="rt-b">Backlinks</button><button class="tb" id="rt-o">Outline</button></div><div id="rbody" class="pb"></div></aside>
 </div><div id="shade"></div><div id="st"><span id="idx"></span><span id="stat"></span></div>
 <dialog id="dlg"><form id="f"><h3 style="margin:0">Connect your notes</h3>
@@ -68,7 +81,7 @@ body:not(.noleft) #shade,body:not(.noright) #shade{display:block}.doc{padding:16
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script>
 const DEFAULTS={repo:"",branch:"main",folder:"",name:""};
-const IC={files:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',graph:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8 7.5 8 .5M7.5 8l3.5 8M16.5 10l-3.5 6"/>',sliders:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',pl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',pr:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const IC={files:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',graph:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="m8 7.5 8 .5M7.5 8l3.5 8M16.5 10l-3.5 6"/>',sliders:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',pl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',pr:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="m15 6-6 6 6 6"/>',fwd:'<path d="m9 6 6 6-6 6"/>'};
 const ic=n=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 document.querySelectorAll("[data-ic]").forEach(b=>b.innerHTML=ic(b.dataset.ic));
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -113,14 +126,16 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#/n/"]'
 function mark(){document.querySelectorAll("#ftree a").forEach(a=>{const on=a.dataset.path===cur;a.classList.toggle("on",on);
   if(on)for(let d=a.parentElement;d&&d.id!=="ftree";d=d.parentElement)if(d.tagName==="DETAILS")d.open=true})}
 async function note(p){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"").split("/").join(" / ");
-  $("#pane").innerHTML='<div class="doc mu">Loading…</div>';BL=[];OL=[];rpanel();
+  $("#pane").innerHTML='<div class="doc"><div class="sk" style="width:55%;height:34px"></div><div class="sk"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:76%"></div></div>';BL=[];OL=[];rpanel();
   try{const t=await text(p);if(cur!==p)return;
-    $("#pane").innerHTML=`<div class="doc"><h1 class="it">${esc(title(p))}</h1>${props(t)}<div id="body">${render(t)}</div></div>`;$("#pane").scrollTop=0;
+    $("#pane").innerHTML=`<div class="doc"><h1 class="it">${esc(title(p))}</h1>${props(t)}<div id="body">${render(t)}</div></div>`;$("#pane").scrollTop=0;$("#prog").style.width="0";
     document.title=title(p)+" · "+vault;const b=$("#body");
     b.querySelectorAll("blockquote").forEach(q=>{const m=q.textContent.trim().match(/^\[!(\w+)\]/);if(m){q.className="callout "+m[1].toLowerCase();const e=q.querySelector("p");e.innerHTML=e.innerHTML.replace(/\[!\w+\][+-]?\s*/,`<strong class="ct">${m[1].toLowerCase()}</strong>`)}});
     const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
     ns.forEach(n=>{if(n.parentElement.closest("code,pre,a"))return;const s=n.nodeValue;if(!/(^|\s)#[A-Za-z]/.test(s))return;const sp=document.createElement("span");
       sp.innerHTML=esc(s).replace(/(^|\s)#([A-Za-z][\w\/-]*)/g,'$1<span class="tag">#$2</span>');n.replaceWith(sp)});
+    b.querySelectorAll("pre").forEach(pr=>{const c=document.createElement("button");c.className="cp";c.textContent="Copy";
+      c.onclick=async()=>{try{await navigator.clipboard.writeText((pr.querySelector("code")||pr).innerText.trim());c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1200)}catch{}};pr.append(c)});
     OL=[...b.querySelectorAll("h1,h2,h3,h4")].map((h,i)=>(h.id="h"+i,{id:h.id,t:h.textContent,l:+h.tagName[1]}));
     b.querySelectorAll("img").forEach(async img=>{const s=img.dataset.embed||decodeURIComponent(img.getAttribute("src")||"");if(!s||/^(https?:|data:)/.test(s))return;
       img.removeAttribute("src");const f=names.get(base(s).toLowerCase());if(f)try{img.src=URL.createObjectURL(await get(f,"blob"))}catch{}});
@@ -207,5 +222,16 @@ async function load(){if(await setupFromHash())return;applyTheme();$("#vn").text
     if(!md.length){$("#pane").innerHTML='<div class="doc mu">No notes found yet. Push your vault from Obsidian, then reload.</div>';return}
     route();index()}
   catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't read ${esc(cfg.repo)} (error ${e.message}). A 404 means the repo name, branch or token is wrong. Open Settings (the sliders icon) to fix it.</div>`}}
-addEventListener("hashchange",route);load();
+$("#pane").addEventListener("scroll",()=>{const p=$("#pane"),m=p.scrollHeight-p.clientHeight;$("#prog").style.width=(m>0&&!$("#gc")?p.scrollTop/m*100:0)+"%"},{passive:true});
+$("#bk").onclick=()=>history.back();$("#fw").onclick=()=>history.forward();
+let pt;const pv=document.createElement("div");pv.id="pv";document.body.append(pv);
+document.addEventListener("mouseover",e=>{if(!matchMedia("(hover:hover)").matches)return;const a=e.target.closest('#body a[href^="#/n/"]');clearTimeout(pt);if(!a){pv.classList.remove("on");return}
+  pt=setTimeout(async()=>{const p=decodeURIComponent(a.getAttribute("href").slice(4));if(!md.includes(p))return;try{await text(p)}catch{return}
+    pv.innerHTML=`<b>${esc(title(p))}</b>${esc(texts.get(p).replace(FM,"").replace(/[#*_`>\[\]]/g,"").trim().slice(0,260))}`;
+    const r=a.getBoundingClientRect();pv.style.left=Math.max(8,Math.min(r.left,innerWidth-360))+"px";
+    if(r.bottom>innerHeight-200){pv.style.top="auto";pv.style.bottom=(innerHeight-r.top+8)+"px"}else{pv.style.bottom="auto";pv.style.top=(r.bottom+8)+"px"}pv.classList.add("on")},350)});
+let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(innerWidth>900)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dy)>60||Math.abs(dx)<70)return;const b=document.body.classList;
+  if(dx>0){if(!b.contains("noright"))b.add("noright");else if(tx<30)b.remove("noleft")}else{if(!b.contains("noleft"))b.add("noleft");else if(tx>innerWidth-30)b.remove("noright")}},{passive:true});
+addEventListener("hashchange",route);load();setTimeout(()=>document.body.classList.remove("boot"),500);
 </script></body></html>
