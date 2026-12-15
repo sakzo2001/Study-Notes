@@ -1,19 +1,15 @@
-
-
----
-title: HTTP Status Codes
-tags:
-  - Web-Development
-  - HTTP
-  - Backend
-  - MERN
----
-
-# HTTP Status Codes
-
 ## Definition
 
-**HTTP Status Codes** are three-digit numbers sent by a server in response to a client's HTTP request. They indicate whether the request was successful, whether further action is required, or whether an error occurred.
+**Whenever a client (browser or frontend application) sends a request to a server, the server sends back a response.
+
+The response contains a status code that tells us what happened to the request.
+
+Think of it like this:
+
+1. Client asks the server for something.
+2. Server receives the request.
+3. Server processes the request.
+4. Server sends a response with a status code.
 
 | Category | Meaning | Description |
 |---|---|---|
