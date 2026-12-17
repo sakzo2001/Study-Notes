@@ -692,6 +692,3 @@ It returns a **NodeList**.
 - `getElementsByTagName("p")` → Tag
 - `querySelector(".text")` → First matching element
 - `querySelectorAll(".text")` → All matching elements
-
-
- Made by Saksham Sharma
