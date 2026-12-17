@@ -176,8 +176,11 @@ const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return 
 const P=new URLSearchParams(location.search),cfg={repo:"",branch:"main",folder:P.get("folder")||"",name:"",token:""};
 try{cfg.token=localStorage.getItem("gn-token")||""}catch{}
 let EXB=false,AUTO=false;
-// a repo opens only when the address has ?repo=owner/name, otherwise the picker shows
+// ?repo=owner/name wins, then the repo this page is served from, otherwise "not connected"
 if(P.get("repo")){cfg.repo=P.get("repo");if(P.get("branch")){cfg.branch=P.get("branch");EXB=true}}
+else{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split("/")[1]||"";
+  if(m)cfg.repo=r&&!r.includes(".")?m[1]+"/"+r:m[1]+"/"+location.hostname;
+  else{const u=location.href.match(/(?:github\.com|raw\.githubusercontent\.com|raw\.githack\.com|rawcdn\.githack\.com|cdn\.jsdelivr\.net\/gh|statically\.io\/gh)\/([\w.-]+)\/([\w.-]+?)(?=[\/@?#]|$)/i);if(u)cfg.repo=u[1]+"/"+u[2]}}
 const vault=cfg.name||(cfg.repo?cfg.repo.split("/")[1]:"Notes");
 let VER=new Map(),md=[],names=new Map(),texts=new Map(),cur="",tabs=[],ai=0,rtab="bl",BL=[],OL=[];
 const pre=()=>cfg.folder?cfg.folder.replace(/^\/|\/$/g,"")+"/":"";
