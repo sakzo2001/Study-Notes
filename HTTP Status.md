@@ -1,6 +1,6 @@
 ## Definition
 
-**Whenever a client (browser or frontend application) sends a request to a server, the server sends back a response.
+**Whenever a client (browser or frontend application) sends a request to a server, the server sends back a response.**
 
 The response contains a status code that tells us what happened to the request.
 
@@ -147,3 +147,4 @@ Think of it like this:
 | **502** | Bad Gateway |
 | **503** | Service Unavailable |
 | **504** | Gateway Timeout |
+Hello
