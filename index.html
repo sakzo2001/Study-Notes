@@ -154,7 +154,7 @@ body.noleft #rz-l,body.noright #rz-r{display:none}
 #rz-l{left:calc(min(var(--lw),100vw - 56px) - 11px)!important}
 .doc{padding:18px 16px 40px}
 }
-#lv{color:#3fb950;font-size:10px;transition:opacity .3s}#lv.sy{opacity:.25}
+#lv{color:#3fb950;font-size:10px;transition:opacity .3s}
 </style></head><body class="boot">
 <div id="app">
 <nav id="rib"><button id="r-f" data-ic="files" title="Files" aria-label="Files"></button><button id="r-s" data-ic="search" title="Search" aria-label="Search"></button><button id="r-g" data-ic="graph" title="Graph view" aria-label="Graph view"></button><button id="r-p" data-ic="sliders" title="Switch repository" aria-label="Switch repository"></button><span class="sp"></span><button id="r-a" title="Text size" aria-label="Text size">Aa</button><button id="r-t" data-ic="sun" title="Theme" aria-label="Theme"></button></nav>
@@ -217,10 +217,20 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#/n/"]'
   if(a&&(e.shiftKey||e.metaKey||e.ctrlKey)){e.preventDefault();const k=decodeURIComponent(a.getAttribute("href").slice(4));if(!tabs.includes(k))tabs.push(k);ai=tabs.indexOf(k);go(k)}});
 function mark(){document.querySelectorAll("#ftree a").forEach(a=>{const on=a.dataset.path===cur;a.classList.toggle("on",on);
   if(on)for(let d=a.parentElement;d&&d.id!=="ftree";d=d.parentElement)if(d.tagName==="DETAILS")d.open=true})}
-async function note(p){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"").split("/").join(" / ");
-  $("#pane").innerHTML='<div class="doc"><div class="sk" style="width:55%;height:34px"></div><div class="sk"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:76%"></div></div>';BL=[];OL=[];rpanel();
-  try{const t=await text(p);if(cur!==p)return;
-    $("#pane").innerHTML=`<div class="doc"><h1 class="it">${esc(title(p))}</h1>${props(t)}<div id="body">${render(t)}</div></div>`;$("#pane").scrollTop=0;$("#prog").style.width="0";
+function spot(){const pn=$("#pane"),top=pn.getBoundingClientRect().top,el=[...document.querySelectorAll("#body>*")].find(e=>e.getBoundingClientRect().bottom>top);
+  return{y:pn.scrollTop,h:pn.scrollHeight,tx:el?.textContent,off:el?el.getBoundingClientRect().top-top:0,
+    mm:new Map([...document.querySelectorAll("#body .mm:not(.ld)")].map(d=>[d.dataset.src,d.innerHTML])),
+    im:new Map([...document.querySelectorAll("#body img")].map(i=>[i.alt,i.src]))}}
+function back(s){const pn=$("#pane"),b=$("#body"),doc=b.parentElement;doc.style.animation="none";doc.style.minHeight=s.h+"px";
+  b.querySelectorAll(".mm").forEach(d=>{const old=s.mm.get(d.dataset.src);if(old){d.innerHTML=old;d.classList.remove("ld")}});
+  b.querySelectorAll("img").forEach(i=>{const old=s.im.get(i.alt);if(old&&!i.getAttribute("src"))i.src=old});
+  pn.scrollTo({top:s.y,behavior:"instant"});
+  const el=s.tx&&[...b.children].find(e=>e.textContent===s.tx);
+  if(el)pn.scrollBy({top:el.getBoundingClientRect().top-pn.getBoundingClientRect().top-s.off,behavior:"instant"})}
+async function note(p,keep){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"").split("/").join(" / ");
+  if(!keep)$("#pane").innerHTML='<div class="doc"><div class="sk" style="width:55%;height:34px"></div><div class="sk"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:76%"></div></div>';if(!keep){BL=[];OL=[];rpanel()}
+  try{const t=await text(p);if(cur!==p)return;const s=keep&&$("#body")?spot():null;
+    $("#pane").innerHTML=`<div class="doc"><h1 class="it">${esc(title(p))}</h1>${props(t)}<div id="body">${render(t)}</div></div>`;if(!s){$("#pane").scrollTop=0;$("#prog").style.width="0"}
     document.title=title(p)+" · "+vault;const b=$("#body");
     b.querySelectorAll("blockquote").forEach(q=>{const m=q.textContent.trim().match(/^\[!(\w+)\]/);if(m){q.className="callout "+m[1].toLowerCase();const e=q.querySelector("p");e.innerHTML=e.innerHTML.replace(/\[!\w+\][+-]?\s*/,`<strong class="ct">${m[1].toLowerCase()}</strong>`)}});
     const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
@@ -229,15 +239,15 @@ async function note(p){cur=p;mark();$("#crumb").textContent=p.replace(/\.md$/i,"
     b.querySelectorAll("pre>code.language-mermaid").forEach(c=>{const d=document.createElement("div");d.className="mm ld";d.dataset.src=c.textContent;d.textContent="Rendering diagram…";c.parentElement.replaceWith(d)});
     b.querySelectorAll("table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.append(t)});
     b.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener noreferrer"}else if(/\.md(#.*)?$/i.test(h)){const r=resolve(decodeURIComponent(h.split("#")[0]));if(r)a.href="#/n/"+encp(r)}});
-    mermaids(b);hl(b);
+    hl(b);
     b.querySelectorAll("pre").forEach(pr=>{const lg=((pr.querySelector("code")?.className||"").match(/language-(\S+)/)||[])[1];if(lg){const sp=document.createElement("span");sp.className="lang";sp.textContent=lg;pr.append(sp)}const c=document.createElement("button");c.className="cp";c.textContent="Copy";
       c.onclick=async()=>{try{await navigator.clipboard.writeText((pr.querySelector("code")||pr).innerText.trim());c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1200)}catch{}};pr.append(c)});
     OL=[...b.querySelectorAll("h1,h2,h3,h4")].map((h,i)=>(h.id="h"+i,{id:h.id,t:h.textContent,l:+h.tagName[1]}));
     b.querySelectorAll("img").forEach(async img=>{const s=img.dataset.embed||decodeURIComponent(img.getAttribute("src")||"");if(!s||/^(https?:|data:)/.test(s))return;
       img.removeAttribute("src");const f=names.get(base(s).toLowerCase());if(f)try{img.src=URL.createObjectURL(await get(f,"blob"))}catch{}});
     const body=t.replace(FM,"");const words=body.trim().split(/\s+/).filter(Boolean).length;
-    window.stats=` ${words} words   ${body.length} characters`;backlinks(p)}
-  catch(e){$("#pane").innerHTML=`<div class="doc err">Couldn't load this note (${e.message}). Check your connection and reload.</div>`}}
+    if(s)back(s);mermaids(b);window.stats=` ${words} words   ${body.length} characters`;backlinks(p)}
+  catch(e){if(keep)return;$("#pane").innerHTML=`<div class="doc err">Couldn't load this note (${e.message}). Check your connection and reload.</div>`}}
 function backlinks(p){BL=[];texts.forEach((t,q)=>{if(q===p)return;for(const l of t.split("\n"))for(const m of l.matchAll(/\[\[([^\]]+)\]\]/g))if(resolve(m[1])===p){BL.push({q,l:l.trim()});return}});rpanel()}
 function rpanel(){$("#rt-b").classList.toggle("on",rtab==="bl");$("#rt-o").classList.toggle("on",rtab==="ol");
   $("#rbody").innerHTML=rtab==="bl"?(BL.map(x=>`<a class="bl" href="#/n/${encp(x.q)}"><b>${esc(title(x.q))}</b><small>${esc(x.l.replace(/[\[\]]/g,""))}</small></a>`).join("")||'<p class="mu" style="padding:8px">No backlinks found</p>')
@@ -305,10 +315,10 @@ $("#shade").onclick=()=>document.body.classList.add("noleft","noright");
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&/^[ko]$/i.test(e.key)){e.preventDefault();ltab(true)}});
 let th=localStorage.getItem("gn-theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");
 const applyTheme=()=>document.documentElement.dataset.theme=th;$("#r-t").onclick=()=>{th=th==="dark"?"light":"dark";localStorage.setItem("gn-theme",th);applyTheme();if(tabs[ai]==="graph")drawGraph();else mermaids(document)};
-async function index(){let i=0,n=0;const w=async()=>{while(i<md.length){try{await text(md[i++])}catch{}$("#idx").textContent=`Indexing ${++n}/${md.length}`}};
+async function index(quiet){let i=0,n=0;const w=async()=>{while(i<md.length){try{await text(md[i++])}catch{}if(!quiet)$("#idx").textContent=`Indexing ${++n}/${md.length}`}};
   await Promise.all([w(),w(),w(),w(),w(),w()]);$("#idx").textContent="";if(tabs[ai]==="graph")drawGraph();else if(cur)backlinks(cur);else empty()}
 async function listFiles(br){const e=encodeURIComponent(br);let all=null,st=0;const vm=new Map();
-  try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/git/trees/${e}?recursive=1`,{headers:cfg.token?{Authorization:"Bearer "+cfg.token}:{}});st=r.status;if(r.ok)all=(await r.json()).tree.filter(x=>x.type==="blob").map(x=>(vm.set(x.path,x.sha),x.path))}catch{}
+  try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/git/trees/${e}?recursive=1`,{cache:"no-store",headers:cfg.token?{Authorization:"Bearer "+cfg.token}:{}});st=r.status;if(r.ok)all=(await r.json()).tree.filter(x=>x.type==="blob").map(x=>(vm.set(x.path,x.sha),x.path))}catch{}
   if(!all&&!cfg.token)try{const j=await fetch(`https://data.jsdelivr.com/v1/packages/gh/${cfg.repo}@${e}?structure=flat`);if(j.ok)all=(await j.json()).files.map(f=>(vm.set(f.name.slice(1),f.hash),f.name.slice(1)))}catch{}
   if(all){all=all.filter(p=>p.startsWith(pre())).map(p=>p.slice(pre().length));VER=new Map(all.map(p=>[p,vm.get(pre()+p)]));try{localStorage.setItem("gn-tree",JSON.stringify({k:cfg.repo+"@"+br,all}))}catch{}return all}
   const c=ls("gn-tree",null);if(c&&c.k===cfg.repo+"@"+br)return c.all;throw new Error(st||"network")}
@@ -358,14 +368,11 @@ async function sync(){if(busy||!cfg.repo)return;busy=true;lastSync=Date.now();$(
     const open=[...document.querySelectorAll("#ftree details[open]>summary")].map(s=>s.textContent);
     md=nm;names.clear();all.forEach(p=>names.set(/\.md$/i.test(p)?title(p).toLowerCase():base(p).toLowerCase(),p));
     $("#ftree").innerHTML="";draw(tree(md),$("#ftree"));document.querySelectorAll("#ftree details").forEach(d=>{if(open.includes(d.firstChild.textContent))d.open=true});mark();
-    const st=$("#pane").scrollTop;
-    if(tabs[ai]==="graph"){}else if(cur&&removed.includes(cur)){route()}else if(cur&&changed.includes(cur)){await note(cur);$("#pane").scrollTop=st}
-    await index();
-    const msg=[added.length&&added.length+" new",changed.length&&changed.length+" updated",removed.length&&removed.length+" removed"].filter(Boolean).join(", ");
-    $("#idx").textContent="Repo updated: "+msg;setTimeout(()=>{if($("#idx").textContent.startsWith("Repo updated"))$("#idx").textContent=""},5000)}
+        if(tabs[ai]==="graph"){}else if(cur&&removed.includes(cur)){route()}else if(cur&&changed.includes(cur)){await note(cur,true)}
+    await index(true);}
   finally{busy=false;$("#lv").classList.remove("sy")}}
-function watch(){$("#lv").hidden=false;setInterval(()=>{if(!document.hidden)sync()},60000);
-  const soon=()=>{if(!document.hidden&&Date.now()-lastSync>15000)sync()};document.addEventListener("visibilitychange",soon);addEventListener("focus",soon)}
+function watch(){$("#lv").hidden=false;setInterval(()=>{if(!document.hidden)sync()},cfg.token?15000:60000);addEventListener("pageshow",()=>soon());
+  const soon=()=>{if(!document.hidden&&Date.now()-lastSync>3000)sync()};document.addEventListener("visibilitychange",soon);addEventListener("focus",soon)}
 if(AUTO)document.body.classList.add("auto");else{$("#r-p").onclick=picker;$("#vn").onclick=picker;$("#vn").title="Switch repository"}
 $("#pane").addEventListener("scroll",()=>{const p=$("#pane"),m=p.scrollHeight-p.clientHeight;$("#prog").style.width=(m>0&&!$("#gc")?p.scrollTop/m*100:0)+"%"},{passive:true});
 $("#bk").onclick=()=>history.back();$("#fw").onclick=()=>history.forward();
