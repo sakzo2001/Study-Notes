@@ -18,12 +18,6 @@ created: 2026-11-06
 > The *only* difference is **how the process is organized**, the sequence of phases, and how flexibility is handled.
 
 ---
-
-## 1. 📊 Visual Diagrams of SDLC Models
-
-> [!tip] Obsidian Tip
-> These diagrams are written in **Mermaid.js**. They will render automatically as visual charts in Obsidian's "Reading View" or "Live Preview" mode.
-
 ### 🌊 1. Waterfall Model (Sequential)
 Development flows strictly downward like a waterfall. You cannot easily go back to a previous phase.
 
