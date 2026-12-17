@@ -173,17 +173,11 @@ document.querySelectorAll("[data-ic]").forEach(b=>b.innerHTML=ic(b.dataset.ic));
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const encp=p=>p.split("/").map(encodeURIComponent).join("/"),base=p=>p.split("/").pop(),title=p=>base(p).replace(/\.md$/i,"");
 const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const DEFAULT_REPO="sakzo2001/Study-Notes"; // used when the page can't tell which repo it is in; set "" to show the repo picker instead
 const P=new URLSearchParams(location.search),cfg={repo:"",branch:"main",folder:P.get("folder")||"",name:"",token:""};
 try{cfg.token=localStorage.getItem("gn-token")||""}catch{}
 let EXB=false,AUTO=false;
+// a repo opens only when the address has ?repo=owner/name, otherwise the picker shows
 if(P.get("repo")){cfg.repo=P.get("repo");if(P.get("branch")){cfg.branch=P.get("branch");EXB=true}}
-else{const m=location.hostname.match(/^([^.]+)\.github\.io$/),r=location.pathname.split("/")[1]||"";
-  if(m){cfg.repo=r&&!r.includes(".")?m[1]+"/"+r:m[1]+"/"+location.hostname;AUTO=true}
-  else{const u=location.href.match(/(?:github\.com|raw\.githubusercontent\.com|raw\.githack\.com|rawcdn\.githack\.com|cdn\.jsdelivr\.net\/gh|statically\.io\/gh)\/([\w.-]+)\/([\w.-]+?)(?=[\/@?#]|$)/i);
-    if(u){cfg.repo=u[1]+"/"+u[2];AUTO=true}
-    else if(DEFAULT_REPO){cfg.repo=DEFAULT_REPO;AUTO=true}
-    else{const s=ls("gn-last",null);if(s&&s.repo){cfg.repo=s.repo;if(s.branch){cfg.branch=s.branch;EXB=true}}}}}
 const vault=cfg.name||(cfg.repo?cfg.repo.split("/")[1]:"Notes");
 let VER=new Map(),md=[],names=new Map(),texts=new Map(),cur="",tabs=[],ai=0,rtab="bl",BL=[],OL=[];
 const pre=()=>cfg.folder?cfg.folder.replace(/^\/|\/$/g,"")+"/":"";
@@ -327,14 +321,17 @@ function picker(){const rec=ls("gn-recent",[]),has=cfg.repo&&md.length;$("#crumb
   <label>Access token (only for private repos; stays in this browser)<input id="pt" type="password" placeholder="ghp_…" value="${esc(cfg.token||"")}" autocomplete="off"></label>
   <div class="perr" id="pe"></div><div class="pr"><button class="pk" type="submit">Open notes</button>${has?'<button type="button" class="pg" id="pc">Cancel</button>':""}</div></form>
   ${rec.length?`<h3 class="mu" style="margin-top:2em;font-size:14px">Recent</h3><div class="rc">${rec.map(r=>`<button class="chip" data-r="${esc(r.repo)}" data-b="${esc(r.branch||"")}">${esc(r.repo)}</button>`).join("")}</div>`:""}</div>`;
-  $("#pf").onsubmit=e=>{e.preventDefault();const p=parseRepo($("#pr").value);if(!p){$("#pe").textContent="Enter the repo as owner/repo, for example sakzo2001/Study-Notes.";return}
+  $("#pf").onsubmit=e=>{e.preventDefault();const p=parseRepo($("#pr").value);if(!p){$("#pe").textContent="Enter the repo as owner/repo, for example octocat/Hello-World.";return}
     try{const k=$("#pt").value.trim();k?localStorage.setItem("gn-token",k):localStorage.removeItem("gn-token")}catch{}openRepo(p.repo,$("#pb").value.trim()||p.b,p.f)};
   $("#pc")&&($("#pc").onclick=()=>route());
   document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>openRepo(c.dataset.r,c.dataset.b));
   if(!has)setTimeout(()=>$("#pr").focus(),50)}
+function welcome(){$("#crumb").textContent="";document.body.classList.add("noleft","noright");
+  $("#pane").innerHTML='<div class="doc" style="text-align:center;padding-top:20vh"><h1 class="it">Repository is not connected</h1><p class="mu">Connect a GitHub repo to read your notes.</p><button class="pk" id="con">Connect repository</button></div>';
+  $("#con").onclick=picker}
 async function load(){applyTheme();
   if(innerWidth<=600)document.body.classList.add("noleft","noright");else if(innerWidth<1150)document.body.classList.add("noright");
-  if(!cfg.repo)return picker();
+  if(!cfg.repo)return welcome();
   $("#vn").textContent=vault;
   try{let all,err;for(const br of(EXB?[cfg.branch]:[...new Set([cfg.branch,"main","master"])])){try{all=await listFiles(br);cfg.branch=br;break}catch(e){err=e}}
     if(!all)throw err;remember();
@@ -428,4 +425,60 @@ $("#r-a").onclick=e=>{e.stopPropagation();fsm.hidden=!fsm.hidden;if(!fsm.hidden)
 fsm.onclick=e=>{e.stopPropagation();const b=e.target.closest("button");if(b){fi=+b.dataset.i;setFs();fsMark()}};
 document.addEventListener("click",()=>{fsm.hidden=true});addEventListener("keydown",e=>{if(e.key==="Escape")fsm.hidden=true});addEventListener("resize",()=>{if(!fsm.hidden)fsPlace()});
 addEventListener("hashchange",route);load();setTimeout(()=>document.body.classList.remove("boot"),500);
-</script></body></html>
+</script><!-- Obsidian theme + text size patch: paste all of this just above </body> in your page -->
+<style>
+:root{--b1:#0d0d0d;--b2:#141414;--hv:rgba(255,255,255,.07);--bd:#242424;--tx:#dadada;--mu:#b3b3b3;--fa:#666;--ac:#8a5cf5;--ln:#a68af9;--cd:#171717;--cbg:#171717;--tg:rgba(138,92,245,.15)}
+:root[data-theme=light]{--b1:#fff;--b2:#f6f6f6;--hv:rgba(0,0,0,.067);--bd:#e0e0e0;--tx:#222;--mu:#5c5c5c;--fa:#ababab;--ac:#8a5cf5;--ln:#7852ee;--cd:#f6f6f6;--cbg:#f6f6f6;--tg:rgba(138,92,245,.1)}
+
+/* tabs */
+#tabs{height:40px;padding:6px 6px 0;gap:2px}
+.tab{border:0;border-radius:8px 8px 0 0;font-size:13px}
+.tab.on{box-shadow:none}
+#prog{top:40px}
+
+/* file explorer */
+#ftree a,#ftree summary{font-size:13px;padding:4px 8px;color:var(--mu)}
+#ftree a:hover,#ftree summary:hover,#ftree a.on{background:var(--hv);color:var(--tx)}
+#ftree a.on{font-weight:400}
+
+/* reading view */
+.doc{max-width:748px}
+.doc h1.it{font-size:1.802em;font-weight:700}
+#body{line-height:1.5}
+#body h1,#body h2,#body h3,#body h4{letter-spacing:normal;margin:1.4em 0 .5em}
+#body h1{font-size:1.618em}
+#body h2{font-size:1.462em;border:0;padding:0}
+#body h3{font-size:1.318em}
+#body h4{font-size:1.188em}
+#body blockquote{background:none;border-radius:0;border-left:2px solid var(--ac);padding:0 0 0 24px}
+#body :not(pre)>code{color:var(--tx)}
+#body pre{border:0;border-radius:4px}
+
+/* text size control */
+#fsm output{min-width:64px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#fsm button{font-size:20px;color:var(--tx)}
+#fsm button:disabled{opacity:.35;cursor:default}
+#fsm .rs{width:100%;height:32px;font-size:12px}
+</style>
+<script>
+(()=>{
+const MIN=12,MAX=32,DEF=16;
+let px=Number(ls("gn-px",fi==1?DEF:FS[fi]))||DEF;
+fsm.innerHTML='<span>Text size</span><div><button data-d="-1" aria-label="Smaller text">−</button><output aria-live="polite"></output><button data-d="1" aria-label="Larger text">+</button></div><button class="rs" data-d="0">Reset to default</button>';
+const apply=v=>{
+  px=Math.max(MIN,Math.min(MAX,v));
+  document.documentElement.style.setProperty("--fs",px+"px");
+  try{localStorage.setItem("gn-px",px)}catch{}
+  fsm.querySelector("output").textContent=px+" px";
+  fsm.querySelector('[data-d="-1"]').disabled=px<=MIN;
+  fsm.querySelector('[data-d="1"]').disabled=px>=MAX;
+};
+fsm.onclick=e=>{
+  e.stopPropagation();
+  const b=e.target.closest("button");
+  if(b)apply(+b.dataset.d?px+ +b.dataset.d:DEF);
+};
+apply(px);
+})();
+</script>
+</body></html>
