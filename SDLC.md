@@ -16,6 +16,11 @@ created: 2026-11-06
 > [!summary] The Core Insight
 > Almost every SDLC model follows the same basic goal: **to develop working software** (Requirements → Design → Coding → Testing → Deployment). 
 > The *only* difference is **how the process is organized**, the sequence of phases, and how flexibility is handled.
+> 
+> All SDLC (Software Development Life Cycle) models use roughly the same steps: requirements, design, build, test, deploy, maintain. They differ in the order, repetition and checking of those steps
+
+
+
 
 ---
 ### 🌊 1. Waterfall Model (Sequential)
