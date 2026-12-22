@@ -186,7 +186,7 @@ let VER=new Map(),md=[],names=new Map(),texts=new Map(),cur="",tabs=[],ai=0,rtab
 const pre=()=>cfg.folder?cfg.folder.replace(/^\/|\/$/g,"")+"/":"";
 async function get(path,type){const full=pre()+path,br=encodeURIComponent(cfg.branch);
   const r=cfg.token?await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${encp(full)}?ref=${br}`,{headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github.raw+json"}})
-   :await fetch(`https://raw.githubusercontent.com/${cfg.repo}/${br}/${encp(full)}${VER.get(path)?"?v="+encodeURIComponent(VER.get(path)):""}`).then(x=>x.ok?x:Promise.reject()).catch(()=>fetch(`https://cdn.jsdelivr.net/gh/${cfg.repo}@${br}/${encp(full)}`));
+   :await fetch(`https://raw.githubusercontent.com/${cfg.repo}/${br}/${encp(full)}${VER.get(path)?"?v="+encodeURIComponent(VER.get(path)):""}`).then(x=>x.ok?x:Promise.reject()).catch(()=>fetch(`https://cdn.jsdelivr.net/gh/${cfg.repo}@${br}/${encp(full)}?t=${Date.now()}`));
   if(!r.ok)throw new Error(r.status);return type==="blob"?r.blob():r.text()}
 const text=async p=>{if(!texts.has(p))texts.set(p,await get(p));return texts.get(p)};
 function resolve(l){const k=l.split("|")[0].split("#")[0].trim().toLowerCase().replace(/\.md$/,"");if(!k)return null;
