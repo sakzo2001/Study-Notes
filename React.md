@@ -1,7 +1,5 @@
 # React.js – Notes
 
-Its is saksham Sharma notes
-
 ## 1. What is React?
 
 React is a JavaScript library used to build user interfaces, especially for Single Page Applications (SPAs).
